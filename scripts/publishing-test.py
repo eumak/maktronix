@@ -1,0 +1,51 @@
+"""Exercise article add/update/draft lifecycle without touching the release."""
+from pathlib import Path
+import shutil, subprocess, sys, tempfile, xml.etree.ElementTree as ET
+from bs4 import BeautifulSoup
+from site_common import ROOT, BASE, pages
+def run(root,*args,ok=True):
+    p=subprocess.run([sys.executable,str(ROOT/'scripts/publish.py'),'--root',str(root),*args],
+                     text=True,capture_output=True)
+    assert (p.returncode==0)==ok,p.stdout+p.stderr
+    return p
+def entries(root,name):
+    x=ET.parse(root/name)
+    return {e.text for e in x.findall('.//{*}loc')} if name=='sitemap.xml' else {e.text for e in x.findall('./channel/item/link')}
+with tempfile.TemporaryDirectory(prefix='maktronix-publish-test-') as tmp:
+    root=Path(tmp)/'site'
+    shutil.copytree(ROOT,root,ignore=shutil.ignore_patterns('.git','.github','__pycache__','.venv'))
+    baseline=len(pages(root)); assert baseline>=56
+    home=root/'small-business/index.html'; original=home.read_bytes()
+    source=root/'articles/acceptance-fixture.md'
+    url=BASE+'insights/enterprise-automation/acceptance-fixture/'
+    dest=root/'insights/enterprise-automation/acceptance-fixture/index.html'
+    md="""---
+title: Synthetic acceptance fixture
+description: Synthetic publisher validation only.
+slug: acceptance-fixture
+category: enterprise-automation
+date: '2026-12-31'
+author: Maktronix
+draft: false
+---
+## Original text
+This test article is never released.
+"""
+    source.write_text(md)
+    run(root,'--check',ok=False)
+    run(root);run(root,'--check');assert len(pages(root))==baseline+1
+    assert all(url in entries(root,name) for name in ['sitemap.xml','rss.xml'])
+    text=(root/'insights/index.html').read_text();assert 'Synthetic acceptance fixture' in text
+    assert home.read_bytes()==original
+    source.write_text(md.replace('Original text','Updated text'))
+    run(root);assert 'Updated text' in dest.read_text()
+    source.write_text(md.replace('draft: false','draft: true'))
+    run(root);run(root,'--check');assert not dest.exists() and len(pages(root))==baseline
+    assert all(url not in entries(root,name) for name in ['sitemap.xml','rss.xml'])
+    # An unmarked manually maintained file must never be overwritten or deleted.
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text('<html><head><meta name="robots" content="noindex"></head><body>Manual content</body></html>')
+    run(root);assert dest.exists() and 'Manual content' in dest.read_text()
+    source.write_text(md);p=run(root,ok=False)
+    assert 'Refusing to replace manually maintained page' in p.stderr
+print('Markdown publishing: add, refresh, draft/remove, sitemap, RSS, idempotence and manual-page protection passed')
