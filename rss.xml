@@ -1,2 +1,45 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>Maktronix Insights</title><link>https://www.maktronix.ca/insights/</link><description>Enterprise technology insights</description><language>en</language><item><title>What is SupTech? A guide for financial regulators</title><link>https://www.maktronix.ca/insights/regulatory-technology/what-is-suptech/</link><guid>https://www.maktronix.ca/insights/regulatory-technology/what-is-suptech/</guid><description>Learn how supervisory technology supports regulatory data collection, validation and risk-based supervision.</description><category>Regulatory Technology</category><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate></item><item><title>How rule-based fraud detection works</title><link>https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/</link><guid>https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/</guid><description>Understand configurable fraud rules, transaction facts, evaluation outcomes and integration boundaries.</description><category>Fraud Management</category><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate></item><item><title>How to automate purchase requisition approvals</title><link>https://www.maktronix.ca/insights/enterprise-automation/purchase-requisition-approval/</link><guid>https://www.maktronix.ca/insights/enterprise-automation/purchase-requisition-approval/</guid><description>Design a purchase requisition approval workflow with budget checks, routing and auditable decisions.</description><category>Enterprise Automation</category><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate></item><item><title>IBM BPM to BAW modernization: a practical guide</title><link>https://www.maktronix.ca/insights/software-architecture/ibm-bpm-baw-modernization/</link><guid>https://www.maktronix.ca/insights/software-architecture/ibm-bpm-baw-modernization/</guid><description>Plan IBM Business Automation Workflow modernization with process inventory, integration assessment and phased testing.</description><category>Software Architecture</category><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate></item></channel></rss>
+<rss version="2.0">
+    <channel>
+        <title>Maktronix Insights</title>
+        <link>https://www.maktronix.ca/insights/</link>
+        <description>Enterprise technology insights</description>
+        <language>en</language>
+        <item>
+            <title>What is SupTech? A guide for financial regulators</title>
+            <link>https://www.maktronix.ca/insights/regulatory-technology/what-is-suptech/</link>
+            <guid>https://www.maktronix.ca/insights/regulatory-technology/what-is-suptech/</guid>
+            <description>Learn how supervisory technology supports regulatory data collection,
+                validation and risk-based supervision.</description>
+            <category>Regulatory Technology</category>
+            <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+        </item>
+        <item>
+            <title>How rule-based fraud detection works</title>
+            <link>https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/</link>
+            <guid>https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/</guid>
+            <description>Understand configurable fraud rules, transaction facts, evaluation outcomes
+                and integration boundaries.</description>
+            <category>Fraud Management</category>
+            <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+        </item>
+        <item>
+            <title>How to automate purchase requisition approvals</title>
+            <link>https://www.maktronix.ca/insights/enterprise-automation/purchase-requisition-approval/</link>
+            <guid>https://www.maktronix.ca/insights/enterprise-automation/purchase-requisition-approval/</guid>
+            <description>Design a purchase requisition approval workflow with budget checks, routing
+                and auditable decisions.</description>
+            <category>Enterprise Automation</category>
+            <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+        </item>
+        <item>
+            <title>IBM BPM to BAW modernization: a practical guide</title>
+            <link>https://www.maktronix.ca/insights/software-architecture/ibm-bpm-baw-modernization/</link>
+            <guid>https://www.maktronix.ca/insights/software-architecture/ibm-bpm-baw-modernization/</guid>
+            <description>Plan IBM Business Automation Workflow modernization with process inventory,
+                integration assessment and phased testing.</description>
+            <category>Software Architecture</category>
+            <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+        </item>
+    </channel>
+</rss>

@@ -9,6 +9,9 @@ import argparse, datetime, html, json, re, xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 import mistune, yaml
 from site_common import ROOT, BASE, pages, route, relative, link, read
+from card_icons import decorate_cards
+from components import replace_shell
+from site_validation import equivalent, text
 
 CATS = {
  'enterprise-automation': ('Enterprise Automation','erp/procurement/'),
@@ -81,14 +84,9 @@ def page(root,path,title,desc,body,article=None):
     for t in s.select('[href],[src]'):
         for attr in ('href','src'):
             if t.has_attr(attr):t[attr]=rebase(root,path,t[attr])
-    for a in s.select('.navbar a[aria-current]'):a.attrs.pop('aria-current',None)
-    for a in s.select('.navbar .is-current'):a['class']=[c for c in a['class'] if c!='is-current']
-    for a in s.select('.navbar-nav > li > a'):
-        if a.get_text(strip=True)=='Insights':
-            a['class']=a.get('class',[])+['is-current']
-            a['aria-current']='page' if path=='insights/' else 'location'
     s.main.append(BeautifulSoup(body,'html.parser'))
-    return str(s).encode('utf-8')
+    decorate_cards(s)
+    return replace_shell(root,path,str(s)).encode('utf-8')
 
 def hero(title,desc):
     return f'<section class="hero"><div class="container"><div class="eyebrow mb-3">Maktronix Insights</div><h1>{esc(title)}</h1><p>{esc(desc)}</p></div></section>'
@@ -115,7 +113,7 @@ def plan(root):
     for a in articles:
         path=a['path'];name,product=CATS[a['category']]
         related=[b for b in articles if b!=a and b['category']==a['category']][:3]
-        body=hero(a['title'],a['description'])+f'<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8 article-body"><nav aria-label="Article breadcrumb"><a href="{link(root,path,"insights/")}">Insights</a> / <a href="{link(root,path,"insights/"+a["category"]+"/")}">{name}</a></nav><p class="muted mt-3">{esc(a["author"])} · <time datetime="{a["date"]}">{a["date"]}</time> · {a["minutes"]} min read</p>{a["body"]}<aside class="hero-panel mt-5 text-white"><h2 class="h4">Explore the Maktronix solution</h2><a class="btn btn-primary" href="{link(root,path,product)}">Explore {name} solutions →</a></aside></div></div></div></section>'
+        body=hero(a['title'],a['description'])+f'<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8 article-body"><p class="muted mt-3">{esc(a["author"])} · <time datetime="{a["date"]}">{a["date"]}</time> · {a["minutes"]} min read</p>{a["body"]}<aside class="hero-panel mt-5 text-white"><h2 class="h4">Explore the Maktronix solution</h2><a class="btn btn-primary" href="{link(root,path,product)}">Explore {name} solutions →</a></aside></div></div></div></section>'
         if related:body+=f'<section class="section soft"><div class="container"><h2>Related insights</h2>{cards(root,path,related)}</div></section>'
         generate(path,a['title'],a['description'],body,a)
     current=pages(root)
@@ -129,6 +127,7 @@ def plan(root):
             items=[a for a in articles if a['category']==group][:2] if group else articles[:3]
             body=f'<section class="section soft" data-managed-insights="true"><div class="container"><h2 class="mb-4">Related insights</h2>{cards(root,path,items)}<a class="btn btn-outline-primary mt-4" href="{link(root,path,"insights/")}">All insights →</a></div></section>'
             section.replace_with(BeautifulSoup(body,'html.parser'))
+            decorate_cards(s)
             result[f]=str(s).encode('utf-8')
     # Generate sitemap from actual, indexable routes, including planned article changes.
     urls=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
@@ -154,7 +153,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--check',action='store_true');p.add_argument('--root',type=Path,default=ROOT)
     args=p.parse_args();root=args.root.resolve();result,stale,count=plan(root)
-    changes={f:data for f,data in result.items() if not f.exists() or f.read_bytes()!=data}
+    changes={f:data for f,data in result.items() if not f.exists() or not equivalent(f, f.read_bytes(), data)}
     if args.check and (changes or stale):
         print('Generated content is stale. Run python scripts/publish.py')
         for f in [*changes,*stale]: print(f.relative_to(root))

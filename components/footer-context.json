@@ -1,0 +1,27 @@
+{
+  "compact_sections": [
+    "erp",
+    "sentinel",
+    "regtech",
+    "services",
+    "industries"
+  ],
+  "small_business_sections": [
+    "small-business",
+    "portfolio",
+    "connect"
+  ],
+  "email_queries": {
+    "industries/": "subject=Enterprise%20software%20by%20industry%20inquiry",
+    "erp/finance/": "subject=Integrated%20ERP%20financial%20management%20software%20inquiry",
+    "erp/supplier-quotations/": "subject=Supplier%20quotation%20management%20software%20inquiry",
+    "erp/inventory/": "subject=Inventory%20management%20software%20inquiry",
+    "services/microservices/": "subject=Spring%20Boot%20microservices%20consulting%20inquiry",
+    "services/enterprise-architecture/": "subject=Enterprise%20architecture%20consulting%20inquiry",
+    "industries/government/": "subject=Government%20workflow%20automation%20consulting%20inquiry",
+    "industries/manufacturing/": "subject=ERP%20and%20procurement%20automation%20for%20manufacturers%20inquiry",
+    "industries/financial-regulators/": "subject=Software%20for%20financial%20regulatory%20authorities%20inquiry",
+    "industries/banking/": "subject=Banking%20software%20and%20workflow%20automation%20solutions%20inquiry",
+    "regtech/supervisory-workflows/": "subject=Financial%20supervisory%20workflow%20software%20inquiry"
+  }
+}

@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 import os
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.maktronix.ca/"
-EXCLUDED = {"articles", "scripts", "docs", "node_modules", "dist", "website"}
+EXCLUDED = {"components", "articles", "scripts", "docs", "node_modules", "dist", "website"}
 
 def pages(root=ROOT):
     return sorted(p for p in root.rglob("index.html")

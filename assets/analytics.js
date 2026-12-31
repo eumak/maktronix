@@ -1,6 +1,11 @@
 "use strict";
 (() => {
-  if (location.hostname !== "www.maktronix.ca") return;
+  const production = location.hostname === "www.maktronix.ca";
+  // Explicit local visual preview only. Never load GA4 or persist consent here.
+  const preview = !production
+    && (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname))
+    && new URLSearchParams(location.search).get("preview-consent") === "1";
+  if (!production && !preview) return;
   const key = "maktronix-analytics";
   let enabled = false;
   const spendiq = /^\/resources\/subscription-finder(?:\/index\.html|\/)?$/.test(location.pathname);
@@ -15,6 +20,7 @@
   let campaignRecorded = false;
   let tagLoaded = false;
   const read = () => {
+    if (!production) return null;
     try {
       return localStorage.getItem(key);
     } catch {
@@ -22,6 +28,7 @@
     }
   };
   const save = (v) => {
+    if (!production) return;
     try {
       localStorage.setItem(key, v);
     } catch {}
@@ -30,7 +37,7 @@
     if (enabled) window.gtag("event", name, params);
   };
   function start() {
-    if (enabled) return;
+    if (!production || enabled) return;
     enabled = true;
     window["ga-disable-G-NXSVWPJDH9"] = false;
     window.dataLayer = window.dataLayer || [];
@@ -66,45 +73,71 @@
   }
   function stop() {
     enabled = false;
-    window["ga-disable-G-NXSVWPJDH9"] = true;
+    if (production) window["ga-disable-G-NXSVWPJDH9"] = true;
   }
-  const panel = document.createElement("div");
+  // The panel is a non-modal region. Both choices have equal prominence.
+  const panel = document.createElement("section");
+  panel.id = "analytics-preferences";
   panel.className = "analytics-panel";
   panel.setAttribute("role", "region");
-  panel.setAttribute("aria-label", "Analytics preferences");
+  panel.setAttribute("aria-labelledby", "analytics-preferences-title");
+  panel.setAttribute("aria-describedby", "analytics-preferences-description");
+
+  const title = document.createElement("h2");
+  title.id = "analytics-preferences-title";
+  title.textContent = "Your privacy matters";
   const message = document.createElement("p");
-  message.textContent =
-    "Allow optional analytics to help improve this website?";
-  panel.append(message);
-  for (const [label, value] of [
-    ["Allow analytics", "yes"],
-    ["Decline", "no"],
-  ]) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn btn-outline-primary me-2";
-    b.textContent = label;
-    b.onclick = () => {
+  message.id = "analytics-preferences-description";
+  message.textContent = "Optional analytics help us understand how our website is used and improve your experience. You can decline and continue using the site.";
+  const privacy = document.createElement("a");
+  privacy.className = "analytics-privacy-link";
+  privacy.href = document.querySelector("footer .footer-links a")?.getAttribute?.("href") || "/privacy/";
+  privacy.textContent = "Privacy notice";
+  const actions = document.createElement("div");
+  actions.className = "analytics-actions";
+  panel.append(title, message, privacy, actions);
+
+  const settings = document.createElement("button");
+  settings.type = "button";
+  settings.className = "analytics-settings-link";
+  settings.textContent = "Analytics settings";
+  settings.setAttribute("aria-controls", panel.id);
+  let openedFromSettings = false;
+  function setOpen(open) {
+    panel.hidden = !open;
+    settings.setAttribute("aria-expanded", String(open));
+  }
+
+  for (const [label, value] of [["Decline", "no"], ["Allow analytics", "yes"]]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "analytics-choice";
+    button.textContent = label;
+    button.onclick = () => {
       save(value);
       if (value === "yes") start();
       else stop();
-      panel.hidden = true;
-      settings.focus();
+      setOpen(false);
+      // Return focus to the initiating control only when reopening from it;
+      // otherwise keep the visitor in their current section.
+      if (openedFromSettings) settings.focus({ preventScroll: true });
+      else document.getElementById("main")?.focus({ preventScroll: true });
+      openedFromSettings = false;
     };
-    panel.append(b);
+    actions.append(button);
   }
-  const settings = document.createElement("button");
-  settings.type = "button";
-  settings.className = "btn btn-sm btn-outline-light ms-3";
-  settings.textContent = "Analytics settings";
   settings.onclick = () => {
-    panel.hidden = false;
-    panel.querySelector("button").focus();
+    openedFromSettings = true;
+    setOpen(true);
+    actions.querySelector("button")?.focus({ preventScroll: true });
   };
-  document.querySelector("footer .container").append(settings);
+  const footerLinks = document.querySelector("footer .footer-links");
+  if (footerLinks) footerLinks.append(settings);
   document.body.append(panel);
-  panel.hidden = read() !== null;
-  if (read() === "yes") start();
+  const preference = read();
+  setOpen(preference !== "yes" && preference !== "no");
+  if (preference === "yes") start();
+  if (!production) return;
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-conversion]");
     if (a) event(a.dataset.conversion);

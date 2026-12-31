@@ -35,8 +35,25 @@ This test article is never released.
     run(root,'--check',ok=False)
     run(root);run(root,'--check');assert len(pages(root))==baseline+1
     assert all(url in entries(root,name) for name in ['sitemap.xml','rss.xml'])
+    generated=BeautifulSoup(dest.read_text(),'html.parser')
+    assert generated.select_one('footer [data-copyright-year]')
+    assert generated.select_one('footer script[src="../../../assets/site.js"]')
+    assert generated.select_one('.navbar .is-current[href="../../"]')
     text=(root/'insights/index.html').read_text();assert 'Synthetic acceptance fixture' in text
+    hub=BeautifulSoup(text,'html.parser')
+    fixture=next(c for c in hub.select('.product') if 'Synthetic acceptance fixture' in c.get_text())
+    assert not fixture.select_one('.symbol, .card-heading') and not fixture.get('data-card-interactive'), 'New article cards must remain quiet and icon-free'
     assert home.read_bytes()==original
+    original_page=dest.read_bytes()
+    formatted=original_page.replace(b'Original text',b'Original\n    text')
+    assert formatted!=original_page
+    dest.write_bytes(formatted)
+    run(root,'--check');run(root)
+    assert dest.read_bytes()==formatted, 'Formatting-only publisher run must not rewrite a page'
+    dest.write_bytes(formatted.replace(b'Original\n    text',b'Edited outside Markdown'))
+    run(root,'--check',ok=False)
+    assert b'Edited outside Markdown' in dest.read_bytes(), '--check must not rewrite'
+    dest.write_bytes(formatted)
     source.write_text(md.replace('Original text','Updated text'))
     run(root);assert 'Updated text' in dest.read_text()
     source.write_text(md.replace('draft: false','draft: true'))
