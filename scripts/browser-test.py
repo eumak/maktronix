@@ -35,11 +35,18 @@ with sync_playwright() as pw:
    if errors or failed:bad.append((width,route,'errors',list(errors),list(failed)))
   # Check nav interaction, consent panel and contact guard
   page.goto(base+'/?preview-consent=1')
-  if width==390:
-   page.locator('.navbar-toggler').click()
-   page.locator('.navbar-nav').wait_for(state='visible')
-   page.locator('.navbar-toggler').click()
-   page.locator('.navbar-nav').wait_for(state='hidden')
+  if width == 390:
+    toggler = page.locator('.navbar-toggler')
+
+    # Open and wait for the Bootstrap transition.
+    toggler.click()
+    page.locator('#nav.show').wait_for(state='visible')
+
+    # Close and wait for the transition to finish.
+    toggler.click()
+    page.locator('#nav').wait_for(state='hidden')
+
+    assert toggler.get_attribute('aria-expanded') == 'false'
   assert page.locator('#analytics-preferences').is_visible()
   page.get_by_role('button',name='Decline',exact=True).click()
   assert not page.locator('#analytics-preferences').is_visible()
