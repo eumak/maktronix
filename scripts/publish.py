@@ -19,6 +19,12 @@ CATS = {
  'regulatory-technology': ('Regulatory Technology','regtech/'),
  'software-architecture': ('Software Architecture','services/ibm-baw/'),
 }
+CATEGORY_INTROS = {
+ 'enterprise-automation': 'Practical guides to purchase requisitions, configurable approvals, procurement, inventory and connected accounting.',
+ 'fraud-management': 'Explore transaction screening, configurable fraud rules, historical activity, explainable decisions and governed rule changes.',
+ 'regulatory-technology': 'Explore regulatory reporting, data validation, prudential monitoring and risk-based supervision for financial authorities.',
+ 'software-architecture': 'Practical guidance on IBM BAW and BPM modernization, enterprise integration, service architecture and software engineering.',
+}
 GROUPS = {'erp':'enterprise-automation','sentinel':'fraud-management',
           'regtech':'regulatory-technology','services':'software-architecture'}
 esc = html.escape
@@ -39,6 +45,9 @@ def load_articles(root):
         if a['category'] not in CATS or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',a['slug']):
             raise ValueError(f'Invalid category or slug: {f}')
         a['date']=datetime.date.fromisoformat(str(a['date']))
+        if 'updated' in a:
+            a['updated']=datetime.date.fromisoformat(str(a['updated']))
+            if a['updated'] < a['date']: raise ValueError(f'Updated date precedes publication: {f}')
         a['path']='insights/'+a['category']+'/'+a['slug']+'/'
         if a['path'] in seen: raise ValueError(f'Duplicate article URL: {a["path"]}')
         seen.add(a['path'])
@@ -79,6 +88,7 @@ def page(root,path,title,desc,body,article=None):
     if article:graph.update(headline=title,datePublished=str(article['date']),
         author={'@type':'Organization','name':article['author']},
         publisher={'@type':'Organization','name':'Maktronix','url':BASE},mainEntityOfPage=BASE+path)
+    if article and 'updated' in article:graph['dateModified']=str(article['updated'])
     t=s.new_tag('script',type='application/ld+json');t.string=json.dumps(graph).replace('<','\\u003c');s.head.append(t)
     # All page-shell links and assets are already real HTML in the root template.
     for t in s.select('[href],[src]'):
@@ -102,18 +112,19 @@ def plan(root):
     path='insights/'
     catnav=lambda path:'<div class="d-flex flex-wrap gap-2 mb-4">'+''.join(
         f'<a class="btn btn-outline-primary" href="{link(root,path,"insights/"+k+"/")}">{esc(v[0])}</a>' for k,v in CATS.items())+'</div>'
-    generate(path,'Enterprise technology insights','Practical guides on procurement, fraud screening, financial supervision and enterprise architecture.',
-        hero('Enterprise technology insights','Practical guidance for technology and business leaders.')+
+    generate(path,'Enterprise technology insights','Read practical Maktronix guides on procurement automation, fraud detection, regulatory supervision and enterprise architecture.',
+        hero('Enterprise technology insights','Practical perspectives for business and technology leaders. Explore how to design, evaluate and modernize enterprise systems, with guides on procurement automation, fraud screening, financial supervision and software architecture.')+
         f'<section class="section"><div class="container">{catnav(path)}<h2 class="mb-4">Latest articles</h2>{cards(root,path,articles)}</div></section>')
     for k,(name,product) in CATS.items():
         path='insights/'+k+'/'
-        generate(path,name+' insights','Practical articles about '+name.lower()+'.',
-            hero(name+' insights','Explore practical guidance and implementation considerations.')+
+        generate(path,name+' insights',CATEGORY_INTROS[k],
+            hero(name+' insights',CATEGORY_INTROS[k])+
             f'<section class="section"><div class="container">{catnav(path)}<h2 class="mb-4">Articles</h2>{cards(root,path,[a for a in articles if a["category"]==k])}</div></section>')
     for a in articles:
         path=a['path'];name,product=CATS[a['category']]
         related=[b for b in articles if b!=a and b['category']==a['category']][:3]
-        body=hero(a['title'],a['description'])+f'<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8 article-body"><p class="muted mt-3">{esc(a["author"])} · <time datetime="{a["date"]}">{a["date"]}</time> · {a["minutes"]} min read</p>{a["body"]}<aside class="hero-panel mt-5 text-white"><h2 class="h4">Explore the Maktronix solution</h2><a class="btn btn-primary" href="{link(root,path,product)}">Explore {name} solutions →</a></aside></div></div></div></section>'
+        updated=(f' · Updated <time datetime="{a["updated"]}">{a["updated"]}</time>' if 'updated' in a else '')
+        body=hero(a['title'],a['description'])+f'<section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8 article-body"><p class="muted mt-3">{esc(a["author"])} · <time datetime="{a["date"]}">{a["date"]}</time>{updated} · {a["minutes"]} min read</p>{a["body"]}<aside class="hero-panel mt-5 text-white"><h2 class="h4">Explore the Maktronix solution</h2><a class="btn btn-primary" href="{link(root,path,product)}">Explore {name} solutions →</a></aside></div></div></div></section>'
         if related:body+=f'<section class="section soft"><div class="container"><h2>Related insights</h2>{cards(root,path,related)}</div></section>'
         generate(path,a['title'],a['description'],body,a)
     current=pages(root)
@@ -139,7 +150,7 @@ def plan(root):
         if not actual or actual.get('href')!=BASE+path:raise ValueError(f'Canonical mismatch: {f}')
         u=ET.SubElement(urls,'url');ET.SubElement(u,'loc').text=BASE+path
         a=next((a for a in articles if a['path']==path),None)
-        if a:ET.SubElement(u,'lastmod').text=str(a['date'])
+        if a:ET.SubElement(u,'lastmod').text=str(a.get('updated',a['date']))
     result[root/'sitemap.xml']=ET.tostring(urls,encoding='utf-8',xml_declaration=True)
     rss=ET.Element('rss',version='2.0');ch=ET.SubElement(rss,'channel')
     for k,v in {'title':'Maktronix Insights','link':BASE+'insights/','description':'Enterprise technology insights','language':'en'}.items():ET.SubElement(ch,k).text=v

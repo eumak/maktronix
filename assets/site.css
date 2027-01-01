@@ -1102,3 +1102,10 @@ a.product:not([data-card-interactive="true"]):is(:hover, :focus-visible) {
     --bs-gutter-y: 2rem;
   }
 }
+
+/* Prevent Bootstrap large gutters from overflowing narrow containers. */
+@media (max-width: 1264px) {
+  .container>.row.g-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+}

@@ -54,8 +54,23 @@ This test article is never released.
     run(root,'--check',ok=False)
     assert b'Edited outside Markdown' in dest.read_bytes(), '--check must not rewrite'
     dest.write_bytes(formatted)
-    source.write_text(md.replace('Original text','Updated text'))
+    revised=md.replace('Original text','Updated text').replace("date: '2026-12-31'", "date: '2026-12-30'\nupdated: '2026-12-31'")
+    source.write_text(revised)
     run(root);assert 'Updated text' in dest.read_text()
+    revision=BeautifulSoup(dest.read_text(),'html.parser')
+    import json
+    article=json.loads(revision.select_one('script[type="application/ld+json"]').string)
+    assert article['datePublished']=='2026-12-30' and article['dateModified']=='2026-12-31'
+    assert [t['datetime'] for t in revision.select('.article-body time')]==['2026-12-30','2026-12-31']
+    sitemap=ET.parse(root/'sitemap.xml')
+    entry=next(e for e in sitemap.findall('.//{*}url') if e.find('{*}loc').text==url)
+    assert entry.find('{*}lastmod').text=='2026-12-31'
+    feed=ET.parse(root/'rss.xml')
+    item=next(e for e in feed.findall('./channel/item') if e.find('link').text==url)
+    assert '30 Dec 2026' in item.find('pubDate').text
+    run(root,'--check')
+    source.write_text(revised.replace("updated: '2026-12-31'","updated: '2026-12-29'"))
+    run(root,'--check',ok=False)
     source.write_text(md.replace('draft: false','draft: true'))
     run(root);run(root,'--check');assert not dest.exists() and len(pages(root))==baseline
     assert all(url not in entries(root,name) for name in ['sitemap.xml','rss.xml'])
