@@ -9,14 +9,41 @@
   const key = "maktronix-analytics";
   let enabled = false;
   const spendiq = /^\/resources\/subscription-finder(?:\/index\.html|\/)?$/.test(location.pathname);
-  // Only the two approved printed QR payloads are eligible for campaign attribution.
-  // Do not pass arbitrary URL parameters (especially on SpendIQ) to GA4.
+  // Preserve approved printed cards and explicitly registered marketing campaigns.
+  // Never forward arbitrary query parameters, referrer paths, or user-provided identifiers.
   const landing = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const expectedContent = { "/connect/": "contact_qr", "/small-business/": "services_qr" }[landing];
   const campaign = new URLSearchParams(location.search);
   const approved = { utm_source: "business_card", utm_medium: "print", utm_campaign: "small_business", utm_content: expectedContent };
   const cardCampaign = !!expectedContent && Object.entries(approved).every(([k,v]) => campaign.getAll(k).length === 1 && campaign.get(k) === v);
-  const pageLocation = location.origin + location.pathname + (cardCampaign ? "?" + new URLSearchParams(approved).toString() : "");
+  // Register additional campaign names/content here before publishing their links.
+  const channels = {
+    linkedin: ["organic_social", "paid_social"],
+    facebook: ["organic_social", "paid_social"],
+    instagram: ["organic_social", "paid_social"],
+    google: ["cpc"], newsletter: ["email"], press: ["pr"],
+    directory: ["referral"], partner: ["referral"],
+  };
+  const campaigns = new Set(["maktronix_launch", "small_business", "erp", "sentinel", "regtech", "consulting", "insights", "resources"]);
+  const contents = new Set(["homepage", "service_page", "article", "post", "profile", "newsletter", "press_release", "listing", "banner", "text_ad"]);
+  const single = k => campaign.getAll(k).length === 1 ? campaign.get(k) : null;
+  const source = single("utm_source"), medium = single("utm_medium"), name = single("utm_campaign"), content = single("utm_content");
+  const marketingCampaign = !spendiq && Object.hasOwn(channels, source) && channels[source].includes(medium)
+      && campaigns.has(name) && (!campaign.has("utm_content") || contents.has(content));
+  const attributed = cardCampaign ? approved : marketingCampaign ? {
+    utm_source: source, utm_medium: medium, utm_campaign: name,
+    ...(content ? { utm_content: content } : {}),
+  } : null;
+  const pageLocation = location.origin + location.pathname + (attributed ? "?" + new URLSearchParams(attributed).toString() : "");
+  // External origin only; Google can distinguish referral/search domains without paths or query values.
+  // SpendIQ deliberately carries no referrer or campaign data.
+  let pageReferrer = "";
+  if (!spendiq) {
+    try {
+      const ref = new URL(document.referrer);
+      if (["https:", "http:"].includes(ref.protocol) && ref.origin !== location.origin) pageReferrer = ref.origin + "/";
+    } catch {}
+  }
   let campaignRecorded = false;
   let tagLoaded = false;
   const read = () => {
@@ -49,13 +76,13 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: pageLocation,
-      ...(cardCampaign ? {
-        campaign_source: approved.utm_source,
-        campaign_medium: approved.utm_medium,
-        campaign_name: approved.utm_campaign,
-        campaign_content: approved.utm_content,
+      ...(attributed ? {
+        campaign_source: attributed.utm_source,
+        campaign_medium: attributed.utm_medium,
+        campaign_name: attributed.utm_campaign,
+        ...(attributed.utm_content ? { campaign_content: attributed.utm_content } : {}),
       } : {}),
-      page_referrer: "",
+      page_referrer: pageReferrer,
       ...(spendiq ? { send_page_view: false } : {}),
     });
     if (cardCampaign && !campaignRecorded) {
@@ -143,7 +170,7 @@
     if (a) event(a.dataset.conversion);
   });
   document.addEventListener("submit", (e) => {
-    if (e.target.id === "contact-form") {
+    if (enabled && e.target.id === "contact-form") {
       event("contact_submit_attempt");
       try {
         sessionStorage.setItem("maktronix-contact-pending", String(Date.now()));
