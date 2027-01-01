@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html data-generated="maktronix-insights" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How rule-based fraud detection works | Maktronix</title>
+<meta content="Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="How rule-based fraud detection works" property="og:title"/>
+<meta content="Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions." property="og:description"/>
+<meta content="https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<link href="../../../assets/vendor/bootstrap.min.css" rel="stylesheet"/>
+
+<link href="../../../assets/site.css" rel="stylesheet"/>
+<link href="../../../rss.xml" rel="alternate" title="Maktronix Insights" type="application/rss+xml"/>
+<link href="../../../assets/favicon.png" rel="icon" type="image/png"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="How rule-based fraud detection works" name="twitter:title"/>
+<meta content="Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions." name="twitter:description"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/", "name": "How rule-based fraud detection works", "description": "Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions.", "headline": "How rule-based fraud detection works", "datePublished": "2026-11-24", "author": {"@type": "Organization", "name": "Maktronix"}, "publisher": {"@type": "Organization", "name": "Maktronix", "url": "https://www.maktronix.ca/"}, "mainEntityOfPage": "https://www.maktronix.ca/insights/fraud-management/rule-based-fraud-detection/", "dateModified": "2026-12-31"}</script></head>
+<body>
+    <!-- shared:header:start -->
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+    <nav aria-label="Main navigation" class="navbar navbar-expand-xl sticky-top">
+        <div class="container py-2">
+            <a class="navbar-brand" href="../../../">
+                <img alt="Maktronix" class="brand-logo" height="497" src="../../../assets/maktronix-logo.webp" width="1000"/>
+            </a>
+            <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#nav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon">
+                </span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-3">
+                    <li class="nav-item dropdown">
+                        <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="../../../erp/" role="button">
+                            Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="../../../erp/">
+                                    Maktronix ERP
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="../../../sentinel/">
+                                    Sentinel
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="../../../regtech/">
+                                    RegTech
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../../services/">
+                            Consulting
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../../small-business/">
+                            Small business
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../../industries/">
+                            Industries
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="location" class="nav-link is-current" href="../../">
+                            Insights
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../../resources/">
+                            Resources
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" data-conversion="contact_cta" href="../../../contact/">
+                            Contact us
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- shared:header:end -->
+    <main id="main" tabindex="-1"><section class="hero"><div class="container"><div class="eyebrow mb-3">Maktronix Insights</div><h1>How rule-based fraud detection works</h1><p>Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions.</p></div></section><section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8 article-body"><p class="muted mt-3">Maktronix · <time datetime="2026-11-24">2026-11-24</time> · Updated <time datetime="2026-12-31">2026-12-31</time> · 4 min read</p><p>A rule-based fraud detection engine evaluates an event against configured risk conditions. In banking and payment systems, it can help an institution apply its risk policies consistently without placing all fraud decision logic inside every transaction-processing application.</p>
+<p>The engine provides a risk evaluation, not proof that a transaction is fraudulent. The institution decides how to interpret and act on the result.</p>
+<h2>From a transaction event to a decision</h2>
+<p>An independent screening engine receives a defined event, resolves relevant facts, evaluates the applicable published rules and returns a configured outcome.</p>
+<ul>
+<li><strong>Event mapping:</strong> Translate a channel's event into the agreed screening contract</li>
+<li><strong>Fact resolution:</strong> Obtain the current and configured historical inputs</li>
+<li><strong>Rule evaluation:</strong> Apply the conditions relevant to the event</li>
+<li><strong>Decision policy:</strong> Interpret results and risk scores according to the institution's policy</li>
+<li><strong>Consumer response:</strong> The calling application determines and enforces the next action</li>
+</ul>
+<p>A mobile banking application and a payment gateway may use different event structures. Mapping them to defined event types allows shared risk policies where appropriate, while retaining meaningful differences between channels.</p>
+<h2>Facts, conditions and configurable rules</h2>
+<p>A fact is a named value available for evaluation. It can represent an attribute of the submitted transaction or a derived measure of historical activity. A condition compares a fact with a configured value or another fact.</p>
+<p>Rules can combine conditions using AND and OR logic. Nested groups allow a risk team to express more than a single comparison. The engine needs clear types, explicit missing-value behaviour and a defined interpretation of the result. A missing or invalid value should not accidentally become a successful evaluation.</p>
+<p>Separating rule definitions from the calling application means supported policy changes can follow a rule configuration and publication process rather than requiring a release of every consuming system. It does not remove the need for engineering when additional data or new operators are required.</p>
+<p>Explore <a href="../../../sentinel/fraud-rules-engine/">configurable fraud rules</a> for a more detailed view of the policy lifecycle.</p>
+<h2>Why historical context matters</h2>
+<p>A transaction can look ordinary when viewed alone. Historical behaviour can provide additional context through configured measures such as event counts, aggregate amounts and the number of distinct values associated with activity.</p>
+<p>A reliable velocity implementation depends on the definition of the event, the scope of aggregation and the quality of recorded history. Different windows, duplicate events and missing data can change results. An institution must define the intended semantics and validate them against representative data.</p>
+<p>Avoid measuring success solely by the number of events flagged. A useful fraud control should balance detection coverage, legitimate customer friction and operational review capacity. Threshold definitions and operational configuration belong in the institution's governed environment, not public documentation.</p>
+<h2>Risk scoring and explainable outcomes</h2>
+<p>A rule match can inform a risk score or a configured decision policy. An institution may use outcomes such as allow, challenge, review or hold, depending on its policies and available integration capabilities.</p>
+<p>Explainability is important because teams need to understand the basis for a result, investigate unexpected behaviour and assess policy changes. Evaluation records should identify relevant rule versions, outcomes and appropriate supporting facts without unnecessarily exposing sensitive customer data.</p>
+<p>The consuming application remains responsible for transaction execution. It must know how to interpret each supported outcome instead of assuming a screening result automatically blocks or completes a payment.</p>
+<p>See <a href="../../../sentinel/transaction-screening/">transaction fraud screening</a> and the <a href="../../../sentinel/fraud-screening-api/">fraud screening API</a>.</p>
+<h2>Govern changes before publication</h2>
+<p>A risk policy should have a controlled lifecycle: prepare a draft, evaluate representative scenarios, review results, approve or amend the change, and publish an authorized version.</p>
+<p>Simulation can help teams understand expected and exceptional cases without activating a draft rule. Compare results to agreed expectations, include legitimate activity and consider the consequences of false positives. Keep a record of who reviewed a change and which version was activated.</p>
+<p>The <a href="../../../resources/fraud-rules-simulator/">free fraud rules simulator</a> uses synthetic examples to illustrate basic evaluation. It is an educational tool, not a connection to a live banking system or a production qualification test.</p>
+<h2>Integration and operational readiness</h2>
+<p>A technical evaluation should cover authenticated event submission, data minimization, handling of invalid payloads, duplicate requests, timeouts, response interpretation and consumer-owned fallback decisions. Test expected behaviour under realistic workload and failure conditions in an authorized test environment. Establish retention and access requirements for evaluation evidence.</p>
+<p>No isolated simulation or throughput figure establishes production fraud prevention effectiveness. Operational readiness depends on the configured rules, the event history, integration behaviour and the institution's own validation process.</p>
+<h2>Where Sentinel fits</h2>
+<p><a href="../../../sentinel/">Maktronix Sentinel</a> is designed for configurable transaction screening, historical facts, risk decisioning and governed rule changes. A focused evaluation can begin with a representative event type and a documented risk policy, then establish the integration and operational requirements before implementation.</p>
+<aside class="hero-panel mt-5 text-white"><h2 class="h4">Explore the Maktronix solution</h2><a class="btn btn-primary" href="../../../sentinel/fraud-rules-engine/">Explore Fraud Management solutions →</a></aside></div></div></div></section></main>
+<footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="navbar-brand text-white mb-3">
+                        MAKTRONIX
+                    </div>
+                    <p>
+                        Enterprise software & financial technology.
+                        <br/>
+                        Engineering intelligent enterprises.
+                    </p>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Products
+                    </h2>
+                    <a class="d-block" href="../../../erp/">
+                        ERP
+                    </a>
+                    <a class="d-block" href="../../../sentinel/">
+                        Sentinel
+                    </a>
+                    <a class="d-block" href="../../../regtech/">
+                        RegTech
+                    </a>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Company
+                    </h2>
+                    <a class="d-block" href="../../../services/">
+                        Consulting
+                    </a>
+                    <a class="d-block" href="../../../#industries">
+                        Industries
+                    </a>
+                    <a class="d-block" data-conversion="contact_cta" href="../../../contact/">
+                        Contact
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary"/>
+            <div class="footer-bottom d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between gap-3">
+                <small>
+                    ©
+                    <span class="copyright-year" data-copyright-year="">
+                        2026
+                    </span>
+                    Maktronix. All rights reserved.
+                </small>
+                <nav aria-label="Footer links" class="footer-links d-flex flex-wrap align-items-center gap-3 small">
+                    <a href="../../../privacy/">
+                        Privacy
+                    </a>
+                    <a href="../../../small-business/">
+                        Small business
+                    </a>
+                    <a href="../../../portfolio/">
+                        Portfolio
+                    </a>
+                    <a href="../../../connect/">
+                        Digital business card
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <script defer="" src="../../../assets/site.js">
+        </script>
+    </footer>
+<script defer="" src="../../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script defer="" src="../../../assets/analytics.js"></script>
+<script defer="" src="../../../assets/local-preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+mistune==3.2.1
+PyYAML==6.0.3
+beautifulsoup4==4.14.3
+tinycss2==1.4.0

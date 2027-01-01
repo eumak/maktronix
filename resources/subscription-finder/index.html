@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Free bank statement subscription finder | Maktronix SpendIQ</title>
+    <meta
+        content="Find recurring payments and subscriptions from Excel or CSV bank statements. Analyze privately in your browser, no bank login required."
+        name="description" />
+    <meta content="index, follow" name="robots" />
+    <link href="https://www.maktronix.ca/resources/subscription-finder/" rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content="Free bank statement subscription finder | Maktronix SpendIQ" property="og:title" />
+    <meta
+        content="Find recurring payments and subscriptions from Excel or CSV bank statements. Analyze privately in your browser, no bank login required."
+        property="og:description" />
+    <meta content="https://www.maktronix.ca/resources/subscription-finder/" property="og:url" />
+    <meta content="summary" name="twitter:card" />
+    <link href="../../assets/vendor/bootstrap.min.css" rel="stylesheet" />
+    <meta content="Free bank statement subscription finder | Maktronix SpendIQ" name="twitter:title" />
+    <meta
+        content="Find recurring payments and subscriptions from Excel or CSV bank statements. Analyze privately in your browser, no bank login required."
+        name="twitter:description" />
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Maktronix SpendIQ", "url": "https://www.maktronix.ca/resources/subscription-finder/", "description": "Find recurring payments and subscriptions from Excel or CSV bank statements. Analyze privately in your browser, no bank login required.", "applicationCategory": "FinanceApplication", "operatingSystem": "Modern browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
+    <link href="../../assets/site.css" rel="stylesheet" />
+    <link href="../../rss.xml" rel="alternate" title="Maktronix Insights" type="application/rss+xml" />
+    <link href="../../assets/favicon.png" rel="icon" type="image/png" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+</head>
+
+<body class="spendiq-page">
+    <!-- shared:header:start -->
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+    <nav aria-label="Main navigation" class="navbar navbar-expand-xl sticky-top">
+        <div class="container py-2">
+            <a class="navbar-brand" href="../../">
+                <img alt="Maktronix" class="brand-logo" height="497" src="../../assets/maktronix-logo.webp" width="1000"/>
+            </a>
+            <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#nav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon">
+                </span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-3">
+                    <li class="nav-item dropdown">
+                        <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="../../erp/" role="button">
+                            Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="../../erp/">
+                                    Maktronix ERP
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="../../sentinel/">
+                                    Sentinel
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="../../regtech/">
+                                    RegTech
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../services/">
+                            Consulting
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../small-business/">
+                            Small business
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../industries/">
+                            Industries
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../../insights/">
+                            Insights
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a aria-current="location" class="nav-link is-current" href="../">
+                            Resources
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" data-conversion="contact_cta" href="../../contact/">
+                            Contact us
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- shared:header:end -->
+    <main id="main" tabindex="-1">
+        <section class="hero">
+            <div class="container">
+                <div class="eyebrow mb-3">Maktronix SpendIQ · Free financial intelligence</div>
+                <h1>Find subscriptions <span class="brand-accent">hiding</span> in your bank statement.</h1>
+                <p>Understand recurring charges and see what your subscriptions may cost over a year.</p><a
+                    class="btn btn-primary" href="#analyzer">Analyze my statement →</a>
+            </div>
+        </section>
+        <section class="section" id="analyzer">
+            <div class="container">
+                <div class="product mb-4" data-card-role="tool">
+                    <div class="eyebrow">Private by design</div>
+                    <h2>Upload your statements</h2>
+                    <p>Files are processed locally in your browser. No account, bank connection or statement upload to a
+                        server. Optional website analytics measure usage events only; statement data is not included in
+                        those events.</p><label class="form-label" for="sp-file">Excel (.xlsx) or CSV statements, up to
+                        15 MB each</label><input accept=".xlsx,.csv" class="form-control mb-3" id="sp-file" multiple=""
+                        type="file" />
+                    <div class="d-flex gap-2 flex-wrap"><button class="btn btn-outline-primary" id="sp-demo">Try sample
+                            data</button><button class="btn btn-outline-primary" id="sp-clear">Clear data</button></div>
+                    <div class="mt-4" hidden="" id="sp-config">
+                        <h3>Confirm statement format</h3>
+                        <div class="row g-3">
+                            <div class="col-md-4"><label class="form-label" for="sp-sheet">File /
+                                    worksheet</label><select class="form-select" id="sp-sheet"></select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-header">Header row (nonblank
+                                    rows)</label><input class="form-control" id="sp-header" min="1" type="number"
+                                    value="1" /></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-date">Date column</label><select
+                                    class="form-select" id="sp-date"></select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-merchant">Merchant /
+                                    description</label><select class="form-select" id="sp-merchant"></select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-amount">Amount / debit
+                                    column</label><select class="form-select" id="sp-amount"></select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-credit">Credit column
+                                    (optional)</label><select class="form-select" id="sp-credit"></select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-sign">Outgoing
+                                    amounts</label><select class="form-select" id="sp-sign">
+                                    <option value="negative">Negative amounts</option>
+                                    <option value="positive">Positive amounts / debit column</option>
+                                </select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-order">Date order</label><select
+                                    class="form-select" id="sp-order">
+                                    <option value="MDY">MM/DD/YYYY</option>
+                                    <option value="DMY">DD/MM/YYYY</option>
+                                </select></div>
+                            <div class="col-md-4"><label class="form-label" for="sp-currency">Currency</label><select
+                                    class="form-select" id="sp-currency">
+                                    <option>CAD</option>
+                                    <option>USD</option>
+                                    <option>EUR</option>
+                                    <option>GBP</option>
+                                    <option>ZAR</option>
+                                    <option>AUD</option>
+                                    <option>NZD</option>
+                                    <option>INR</option>
+                                    <option>JPY</option>
+                                </select></div>
+                        </div><button class="btn btn-primary mt-3" id="sp-add">Add selected worksheet &amp;
+                            analyze</button>
+                    </div>
+                    <p class="mt-3 mb-0" id="sp-status" role="status"></p>
+                </div>
+                <div hidden="" id="sp-results">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="product" data-card-role="tool">
+                                <div class="eyebrow">Detected candidates</div>
+                                <h3 id="sp-count">—</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="product" data-card-role="tool">
+                                <div class="eyebrow">Estimated monthly subscriptions</div>
+                                <h3 id="sp-monthly">—</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="product" data-card-role="tool">
+                                <div class="eyebrow">Estimated annual subscriptions</div>
+                                <h3 id="sp-annual">—</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product" data-card-role="tool">
+                        <h2>Recurring expense candidates</h2>
+                        <p>Review every match. Totals include recognized subscriptions with detected cadence only, not
+                            bills or unknown frequencies. Amount changes are not proof of a price increase.</p>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Merchant</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Frequency</th>
+                                        <th scope="col">Confidence</th>
+                                        <th scope="col">Payments</th>
+                                        <th scope="col">Latest charge</th>
+                                        <th scope="col">Annual estimate</th>
+                                        <th scope="col">Increase</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sp-body"></tbody>
+                            </table>
+                        </div><button class="btn btn-outline-primary" id="sp-export">Export CSV report</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section soft">
+            <div class="container">
+                <h2>How it works</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="product">
+                            <h3>Import</h3>
+                            <p>Map the date, description and amount columns. Add non-overlapping statements for better
+                                detection.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="product">
+                            <h3>Detect</h3>
+                            <p>Merchant normalization and payment intervals identify possible recurring charges.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="product">
+                            <h3>Review</h3>
+                            <p>Check the confidence, latest charge and annual estimate before deciding what to cancel.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+                <h2 class="mt-5">Frequently asked questions</h2>
+                <h3>Can I use one month?</h3>
+                <p>Yes. Recognizable merchants may be flagged, but a single payment cannot establish frequency. Three to
+                    six months improves detection; annual charges may require more than a year.</p>
+                <h3>Is my bank statement uploaded?</h3>
+                <p>No. SpendIQ reads files locally and does not persist statements in browser storage. Clear the tool or
+                    close the page to discard working data.</p>
+                <h3>Which formats are supported?</h3>
+                <p>Standard unencrypted XLSX and comma-separated or tab-separated CSV. Use a modern browser; export CSV
+                    if Excel import fails. Supported dates: numeric Excel dates, YYYY-MM-DD, MM/DD/YYYY and DD/MM/YYYY.
+                    Results are estimates, not financial advice.</p>
+            </div>
+        </section>
+        <section class="section soft" data-managed-insights="true">
+            <div class="container">
+                <h2 class="mb-4">Related insights</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Regulatory Technology</div>
+                            <p class="small muted">2026-11-24 · 3 min read</p>
+                            <h3>What is SupTech? A guide for financial regulators</h3>
+                            <p class="muted">Explore how supervisory technology connects regulatory reporting, validated data, prudential indicators, risk assessments and supervisory follow-up.</p><a
+                                aria-label="Read article: What is SupTech? A guide for financial regulators"
+                                href="../../insights/regulatory-technology/what-is-suptech/">Read article →</a>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Fraud Management</div>
+                            <p class="small muted">2026-11-24 · 4 min read</p>
+                            <h3>How rule-based fraud detection works</h3>
+                            <p class="muted">Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions.</p><a
+                                aria-label="Read article: How rule-based fraud detection works"
+                                href="../../insights/fraud-management/rule-based-fraud-detection/">Read article →</a>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Enterprise Automation</div>
+                            <p class="small muted">2026-11-24 · 4 min read</p>
+                            <h3>How to automate purchase requisition approvals</h3>
+                            <p class="muted">Learn how to design a configurable purchase requisition approval workflow, connect purchasing to finance and measure improvements in spending control.</p><a
+                                aria-label="Read article: How to automate purchase requisition approvals"
+                                href="../../insights/enterprise-automation/purchase-requisition-approval/">Read article
+                                →</a>
+                        </article>
+                    </div>
+                </div><a class="btn btn-outline-primary mt-4" href="../../insights/">All insights →</a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="navbar-brand text-white mb-3">
+                        MAKTRONIX
+                    </div>
+                    <p>
+                        Enterprise software & financial technology.
+                        <br/>
+                        Engineering intelligent enterprises.
+                    </p>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Products
+                    </h2>
+                    <a class="d-block" href="../../erp/">
+                        ERP
+                    </a>
+                    <a class="d-block" href="../../sentinel/">
+                        Sentinel
+                    </a>
+                    <a class="d-block" href="../../regtech/">
+                        RegTech
+                    </a>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Company
+                    </h2>
+                    <a class="d-block" href="../../services/">
+                        Consulting
+                    </a>
+                    <a class="d-block" href="../../#industries">
+                        Industries
+                    </a>
+                    <a class="d-block" data-conversion="contact_cta" href="../../contact/">
+                        Contact
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary"/>
+            <div class="footer-bottom d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between gap-3">
+                <small>
+                    ©
+                    <span class="copyright-year" data-copyright-year="">
+                        2026
+                    </span>
+                    Maktronix. All rights reserved.
+                </small>
+                <nav aria-label="Footer links" class="footer-links d-flex flex-wrap align-items-center gap-3 small">
+                    <a href="../../privacy/">
+                        Privacy
+                    </a>
+                    <a href="../../small-business/">
+                        Small business
+                    </a>
+                    <a href="../../portfolio/">
+                        Portfolio
+                    </a>
+                    <a href="../../connect/">
+                        Digital business card
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <script defer="" src="../../assets/site.js">
+        </script>
+    </footer>
+    <script defer="" src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+    <script defer="" src="../../assets/spendiq.js"></script>
+    <script defer="" src="../../assets/analytics.js"></script>
+    <script defer="" src="../../assets/local-preview.js"></script>
+</body>
+
+</html>

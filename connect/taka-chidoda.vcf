@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Chidoda;Taka;;;
+FN:Taka Chidoda
+ORG:Maktronix
+TITLE:Founder & Technology Consultant
+TEL;TYPE=WORK,VOICE:+16477745740
+EMAIL;TYPE=WORK,INTERNET:info@maktronix.ca
+URL:https://www.maktronix.ca/
+ADR;TYPE=WORK:;;;Brantford;Ontario;;Canada
+END:VCARD

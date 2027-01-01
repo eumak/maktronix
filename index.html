@@ -1,547 +1,561 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Maktronix | Enterprise Automation Platform</title>
-  <link rel="icon" type="image/png" href="assets/img/maktronix-favicon.png" />
-  <meta name="description"
-    content="Maktronix is a modern enterprise automation platform designed to streamline business operations across procurement, finance, inventory management, and workflow automation." />
-  <meta name="keywords"
-    content="Maktronix, enterprise automation, ERP platform, workflow automation, procurement automation, finance platform, inventory management, microservices architecture" />
-  <meta name="author" content="Maktronix" />
-  <meta name="application-name" content="Maktronix ERP" />
-  <meta name="robots" content="index, follow" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Maktronix | Enterprise Automation Platform" />
-  <meta property="og:description"
-    content="Streamline operations, automate workflows, and modernize enterprise systems with Maktronix." />
-  <meta property="og:image" content="https://www.maktronix.ca/assets/img/og-image.jpg" />
-  <meta property="og:url" content="https://www.maktronix.ca/" />
-  <meta property="og:site_name" content="Maktronix" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Maktronix | Enterprise Automation Platform" />
-  <meta name="twitter:description"
-    content="Modern enterprise automation for procurement, finance, inventory, and workflow orchestration." />
-  <meta name="twitter:image" content="https://www.maktronix.ca/assets/img/og-image.jpg" />
-
-  <link rel="canonical" href="https://www.maktronix.ca/" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="assets/css/site.css" rel="stylesheet" />
-  <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Maktronix",
-    "url": "https://www.maktronix.ca/",
-    "logo": "https://www.maktronix.ca/assets/img/maktronix-favicon.png",
-    "description": "Maktronix is a modern enterprise automation platform designed to streamline operations, automate workflows, and unify critical business functions across procurement, finance, inventory, and enterprise processes.",
-    "sameAs": []
-  }
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is an enterprise automation platform?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "An enterprise automation platform enables organizations to automate business processes, integrate systems, and manage workflows across departments such as procurement, finance, and operations."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is an ERP system?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "An ERP (Enterprise Resource Planning) system is a centralized platform used to manage core business processes including accounting, procurement, inventory, and operations within a single system."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does Maktronix differ from traditional ERP systems?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Maktronix combines ERP functionality with workflow automation and microservices architecture, enabling greater flexibility, scalability, and integration compared to traditional monolithic ERP systems."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can Maktronix integrate with existing systems?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Maktronix is designed with API-first architecture, allowing seamless integration with existing enterprise systems, third-party platforms, and legacy applications."
-      }
-    }
-  ]
-}
-</script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NXSVWPJDH9"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-NXSVWPJDH9');
-  </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Enterprise Software &amp; Financial Technology | Maktronix</title>
+    <meta
+        content="Maktronix provides ERP, fraud screening, regulatory supervision and enterprise consulting, plus web design and automation for small businesses in Ontario."
+        name="description" />
+    <meta content="index, follow" name="robots" />
+    <link href="https://www.maktronix.ca/" rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content="Maktronix | Enterprise Software &amp; Financial Technology" property="og:title" />
+    <meta content="Maktronix provides ERP, fraud screening, regulatory supervision and enterprise consulting, plus web design and automation for small businesses in Ontario."
+        property="og:description" />
+    <meta content="https://www.maktronix.ca/" property="og:url" />
+    <meta content="summary" name="twitter:card" />
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.maktronix.ca/#organization","name":"Maktronix","url":"https://www.maktronix.ca/","description":"Enterprise software engineering, financial technology, consulting and digital solutions for small businesses."},{"@type":"WebSite","@id":"https://www.maktronix.ca/#website","url":"https://www.maktronix.ca/","name":"Maktronix","publisher":{"@id":"https://www.maktronix.ca/#organization"}}]}</script>
+    <link href="assets/site.css" rel="stylesheet" />
+    <link href="rss.xml" rel="alternate" title="Maktronix Insights" type="application/rss+xml" />
+    <link href="assets/favicon.png" rel="icon" type="image/png" />
+    <meta content="strict-origin-when-cross-origin" name="referrer" />
+    <meta content="Enterprise Software &amp; Financial Technology | Maktronix" name="twitter:title" />
+    <meta
+        content="Maktronix provides ERP, fraud screening, regulatory supervision and enterprise consulting, plus web design and automation for small businesses in Ontario."
+        name="twitter:description" />
 </head>
 
-<body class="home-page" data-page="home">
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="."><img src="assets/img/maktronix-logo-light.png" alt="Maktronix Logo"
-          class="navbar-logo me-2" /></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" data-page="home" href=".">Home</a></li>
-          <li class="nav-item"><a class="nav-link" data-page="services" href="services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" data-page="erp" href="erp">ERP</a></li>
-          <li class="nav-item"><a class="nav-link" data-page="contact" href="contact">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <main id="main-content">
-    <section class="hero-banner hero-home-banner">
-      <img src="assets/img/maktronix-hero-architecture-meeting.png"
-        alt="Enterprise automation architecture team working on ERP system design" class="d-none" loading="lazy">
-    </section>
-    <header class="hero">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7">
-            <div class="hero-badge">
-              Enterprise Automation Platform • ERP System • Workflow Orchestration
-            </div>
-
-            <h1>
-              Enterprise Automation Platform for Procurement, Finance & Workflow Management
-            </h1>
-
-            <p class="section-text mt-4 mb-4">
-              Maktronix is a modern enterprise automation platform and ERP system designed to streamline procurement,
-              finance,
-              inventory management, and business process workflows within a single unified architecture.
-            </p>
-
-            <p class="section-text mb-4">
-              Built on a scalable microservices architecture, Maktronix enables organizations to replace fragmented
-              legacy systems
-              with an integrated platform that improves operational control, real-time visibility, and process
-              efficiency across the enterprise.
-            </p>
-
-            <div class="d-flex flex-wrap gap-3">
-              <a class="btn btn-primary btn-lg" href="contact">Request a Demo</a>
-              <a class="btn btn-outline-primary btn-lg" href="erp">Explore ERP Platform</a>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="hero-card">
-              <h2 class="h4 fw-bold mb-4">Why Maktronix ERP Platform</h2>
-
-              <p class="mb-3">
-                Maktronix combines enterprise resource planning (ERP) capabilities with workflow automation to deliver a
-                unified
-                platform for managing procurement, financial operations, and business processes.
-              </p>
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <div class="stat-box">
-                    <h3>Unified</h3>
-                    <p class="mb-0 text-secondary">Bring ERP functions and workflow automation into one platform.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="stat-box">
-                    <h3>Scalable</h3>
-                    <p class="mb-0 text-secondary">Built to evolve with your organization and enterprise demands.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="stat-box">
-                    <h3>Integrated</h3>
-                    <p class="mb-0 text-secondary">Secure APIs and service-based connectivity across systems.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="stat-box">
-                    <h3>Modern</h3>
-                    <p class="mb-0 text-secondary">Microservices architecture designed for automation and agility.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-  </main>
-  <section class="bg-light-soft">
-    <div class="container text-center">
-      <div class="section-eyebrow">Enterprise Value</div>
-      <h2 class="section-title">What Maktronix Delivers</h2>
-      <div class="row g-4 mt-4">
-        <div class="col-md-4">
-          <h3>⬇︎ 40% Manual Work</h3>
-          <p>Automate workflows and eliminate repetitive operational tasks.</p>
-        </div>
-        <div class="col-md-4">
-          <h3>⬆︎ Real-Time Visibility</h3>
-          <p>Track procurement, finance, and operations from a single platform.</p>
-        </div>
-        <div class="col-md-4">
-          <h3>⚡ Faster Decision Making</h3>
-          <p>Integrated data and automation enable faster, more accurate decisions.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="container">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-6">
-          <div class="section-eyebrow">The Challenge</div>
-          <h2 class="section-title">Modern Organizations Face Increasing Complexity</h2>
-          <p class="section-text mb-4">
-            Businesses today operate across multiple systems, disconnected workflows, and manual processes that slow
-            down operations and create inefficiencies. Many organizations still rely on fragmented tools that struggle
-            to scale with growing operational demands.
-          </p>
-          <p class="section-text">
-            Maktronix addresses these challenges by providing a modern ERP and enterprise automation platform that
-            integrates workflows,
-            centralizes data, and enables scalable process orchestration.
-          </p>
-        </div>
-        <div class="col-lg-6">
-          <div class="architecture-card">
-            <h3>What is Maktronix ERP?</h3>
-            <p class="card-text mb-3">
-              Maktronix is an enterprise resource planning (ERP) and workflow automation platform designed to help
-              organizations manage business processes within a unified system.
-            </p>
-            <p class="card-text mb-3">
-              Unlike traditional ERP systems, Maktronix uses a microservices-based architecture that enables
-              scalability, flexibility, and seamless integration with existing enterprise systems.
-            </p>
-
-            <p class="card-text mb-0">
-              The platform is built for organizations that require reliable, secure, and scalable solutions to support
-              modern digital operations and enterprise automation initiatives.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-light-soft">
-    <div class="container">
-      <div class="section-eyebrow">Core Capabilities</div>
-      <h2 class="section-title">A Platform for Enterprise Automation</h2>
-      <p class="section-text mb-5">
-        Maktronix provides a comprehensive enterprise automation platform with modular ERP capabilities covering
-        procurement, finance,
-        inventory management, system integration, and AI-driven workflow automation.
-      </p>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-gear-wide-connected"></i>
-            </div>
-            <h3>Enterprise Process Automation</h3>
-            <p class="card-text mb-0">Automate complex workflows across departments using configurable process
-              orchestration and business rules.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-cart-check"></i>
-            </div>
-            <h3>Procurement Management</h3>
-            <p class="card-text mb-0">Manage suppliers, purchasing processes, approvals, and procurement operations from
-              a centralized platform.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-bank"></i>
-            </div>
-            <h3>Financial Operations</h3>
-            <p class="card-text mb-0">Support transaction management, accounting workflows, and financial reporting
-              through integrated financial controls.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-box-seam"></i>
-            </div>
-            <h3>Inventory &amp; Resource Management</h3>
-            <p class="card-text mb-0">Track and manage inventory, materials, and operational resources with improved
-              visibility across the enterprise.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-diagram-3"></i>
-            </div>
-            <h3>System Integration</h3>
-            <p class="card-text mb-0">Integrate with existing enterprise systems through secure APIs and an
-              integration-friendly service architecture.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="feature-card">
-            <div class="process-number">
-              <i class="bi bi-diagram-3"></i>
-            </div>
-            <h3>AI & Intelligent Automation</h3>
-            <p class="card-text mb-0">Leverage AI to enhance decision-making, automate complex processes, and generate
-              actionable insights across enterprise operations.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-6">
-          <div class="section-eyebrow">Platform Architecture</div>
-          <h2 class="section-title">Modern Microservices-Based ERP Architecture</h2>
-          <p class="section-text mb-4">
-            Maktronix is built using a microservices architecture that enables independent scaling, flexible deployment,
-            and seamless integration across enterprise systems.
-          </p>
-          <ul class="check-list">
-            <li>Microservices-based architecture</li>
-            <li>Secure RESTful APIs</li>
-            <li>Modular domain-driven design</li>
-            <li>Cloud-ready deployment</li>
-            <li>Enterprise-grade security frameworks</li>
-            <li>Integration-friendly architecture</li>
-          </ul>
-        </div>
-        <div class="col-lg-6">
-          <div class="row g-4">
-            <div class="col-sm-6">
-              <div class="architecture-card">
-                <h3>Operational Efficiency</h3>
-                <p class="card-text mb-0">Reduce manual work and eliminate friction across business processes.</p>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="architecture-card">
-                <h3>Scalable Platform</h3>
-                <p class="card-text mb-0">Support growth, expansion, and evolving enterprise requirements.</p>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="architecture-card">
-                <h3>Enterprise Integration</h3>
-                <p class="card-text mb-0">Connect systems, services, and workflows into a unified ecosystem.</p>
-              </div>
-            </div>
-            <div class="col-sm-6">
-              <div class="architecture-card">
-                <h3>Modern Architecture</h3>
-                <p class="card-text mb-0">Built with scalability, security, maintainability, and agility in mind.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-light-soft">
-    <div class="container">
-      <div class="section-eyebrow">Who Maktronix is For</div>
-      <h2 class="section-title">Designed for Modern Enterprise Operations</h2>
-      <p class="section-text mb-5">
-        Maktronix is designed for organizations seeking a modern ERP system and enterprise automation platform to
-        replace legacy systems,
-        improve operational efficiency, and support scalable digital transformation.
-      </p>
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="industry-card">
-            <h3>Financial Services</h3>
-            <p class="card-text mb-0">Support process control, workflow automation, and secure operational systems in
-              regulated environments.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="industry-card">
-            <h3>Government &amp; Public Sector</h3>
-            <p class="card-text mb-0">Modernize services, improve transparency, and automate operational processes
-              across departments.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="industry-card">
-            <h3>Manufacturing</h3>
-            <p class="card-text mb-0">Connect procurement, inventory, workflow, and operational data into a more
-              efficient production ecosystem.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-6">
-          <div class="industry-card">
-            <h3>Logistics &amp; Supply Chain</h3>
-            <p class="card-text mb-0">Improve visibility across movement, inventory, approvals, and connected enterprise
-              processes.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-6">
-          <div class="industry-card">
-            <h3>Large Enterprise Operations</h3>
-            <p class="card-text mb-0">Provide a modular foundation for digital transformation, enterprise integration,
-              and business process automation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="cta-panel text-center text-lg-start">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-8">
-            <div class="section-eyebrow">Maktronix Vision</div>
-            <h2 class="section-title mb-3">Building the Future of Enterprise Automation</h2>
-            <p class="mb-0">
-              Whether you are modernizing legacy systems or building new digital platforms, Maktronix provides the
-              foundation for scalable enterprise automation, deeper integration, and long-term operational efficiency.
-            </p>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <a class="btn btn-primary btn-lg me-2 mb-2 mb-lg-0" href="contact">Request a Demo</a>
-            <a class="btn btn-outline-primary btn-lg" href="services">View Services</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-light-soft">
-    <div class="container">
-      <div class="section-eyebrow">FAQ</div>
-      <h2 class="section-title">Enterprise Automation Platform & ERP Questions</h2>
-
-      <div class="accordion mt-4" id="faqAccordion">
-        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-          <h3 class="accordion-header" id="faq-heading-1">
-            <button class="accordion-button fw-semibold d-flex align-items-center gap-2" type="button"
-              data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="true"
-              aria-controls="faq-collapse-1">
-              <i class="bi bi-question-circle text-primary"></i>
-              What is an enterprise automation platform?
+<body>
+    <!-- shared:header:start -->
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
+    <nav aria-label="Main navigation" class="navbar navbar-expand-xl sticky-top">
+        <div class="container py-2">
+            <a aria-current="page" class="navbar-brand" href="./">
+                <img alt="Maktronix" class="brand-logo" height="497" src="assets/maktronix-logo.webp" width="1000"/>
+            </a>
+            <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#nav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon">
+                </span>
             </button>
-          </h3>
-          <div id="faq-collapse-1" class="accordion-collapse collapse show" aria-labelledby="faq-heading-1"
-            data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              An enterprise automation platform enables organizations to automate business processes, integrate systems,
-              and manage workflows across departments such as procurement, finance, and operations.
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-3">
+                    <li class="nav-item dropdown">
+                        <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="erp/" role="button">
+                            Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="erp/">
+                                    Maktronix ERP
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="sentinel/">
+                                    Sentinel
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="regtech/">
+                                    RegTech
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services/">
+                            Consulting
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="small-business/">
+                            Small business
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="industries/">
+                            Industries
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="insights/">
+                            Insights
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resources/">
+                            Resources
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" data-conversion="contact_cta" href="contact/">
+                            Contact us
+                        </a>
+                    </li>
+                </ul>
             </div>
-          </div>
         </div>
-
-        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-          <h3 class="accordion-header" id="faq-heading-2">
-            <button class="accordion-button collapsed fw-semibold d-flex align-items-center gap-2" type="button"
-              data-bs-toggle="collapse" data-bs-target="#faq-collapse-2" aria-expanded="false"
-              aria-controls="faq-collapse-2">
-              <i class="bi bi-question-circle text-primary"></i>
-              What is an ERP system?
-            </button>
-          </h3>
-          <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2"
-            data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              An ERP (Enterprise Resource Planning) system is a centralized platform used to manage core business
-              processes including accounting, procurement, inventory, and operations within a single system.
+    </nav>
+    <!-- shared:header:end -->
+    <main id="main" tabindex="-1">
+        <section class="hero hero-home">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="eyebrow mb-3">Enterprise software · Financial technology</div>
+                        <h1>Better systems. Stronger businesses.</h1>
+                        <p class="mt-4">Maktronix builds ERP, fraud screening and regulatory supervision software, and helps businesses modernize their systems, automate work and improve operational control.</p>
+                        <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-primary" href="#solutions">Explore
+                                our
+                                solutions <span aria-hidden="true">→</span></a><a class="btn btn-outline-light"
+                                data-conversion="contact_cta" href="contact/">Discuss your project</a></div>
+                    </div>
+                    <div class="col-lg-5"><svg aria-labelledby="art-title" class="hero-art" role="img"
+                            viewbox="0 18 460 326">
+                            <title id="art-title">Three enterprise platforms connected through a common engineering
+                                foundation</title>
+                            <defs>
+                                <pattern height="28" id="grid" patternunits="userSpaceOnUse" width="28">
+                                    <path d="M28 0H0V28" fill="none" stroke="#00d4ff" stroke-opacity=".08"></path>
+                                </pattern>
+                                <lineargradient id="hero-box-border" x1="0%" x2="100%" y1="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#F58220"></stop>
+                                    <stop offset="18%" stop-color="#F58220"></stop>
+                                    <stop offset="38%" stop-color="#00A9ED"></stop>
+                                    <stop offset="62%" stop-color="#00A9ED"></stop>
+                                    <stop offset="82%" stop-color="#F58220"></stop>
+                                    <stop offset="100%" stop-color="#F58220"></stop>
+                                </lineargradient>
+                            </defs>
+                            <rect fill="url(#grid)" height="390" rx="18" width="460"></rect>
+                            <g fill="none" stroke="#00b8e8" stroke-width="1.5">
+                                <path d="M230 180V100M230 180L105 260M230 180L355 260" stroke-dasharray="5 5"></path>
+                                <circle cx="230" cy="180" opacity=".25" r="88"></circle>
+                                <circle cx="230" cy="180" opacity=".15" r="112"></circle>
+                            </g>
+                            <g fill="#102f50" stroke="url(#hero-box-border)" stroke-width="1.35">
+                                <rect height="66" rx="10" width="164" x="148" y="35"></rect>
+                                <rect height="66" rx="10" width="164" x="23" y="260"></rect>
+                                <rect height="66" rx="10" width="164" x="273" y="260"></rect>
+                                <rect fill="#075087" height="72" rx="12" width="132" x="164" y="144"></rect>
+                            </g>
+                            <g fill="#eaf6ff" font-family="system-ui" text-anchor="middle"><text font-size="17"
+                                    font-weight="700" x="230" y="62">ERP</text><text font-size="11" x="230"
+                                    y="82">Enterprise operations</text><text font-size="17" font-weight="700" x="105"
+                                    y="287">Sentinel</text><text font-size="11" x="105" y="307">Fraud
+                                    screening</text><text font-size="17" font-weight="700" x="355"
+                                    y="287">RegTech</text><text font-size="11" x="355" y="307">Financial
+                                    supervision</text><text font-size="14" font-weight="700" x="230"
+                                    y="175">MAKTRONIX</text><text font-size="10" x="230" y="194">ENGINEERING</text></g>
+                            <g fill="#F58220" stroke="#00d4ff" stroke-width="1.2">
+                                <circle cx="230" cy="119" r="4"></circle>
+                                <circle cx="141" cy="237" r="4"></circle>
+                                <circle cx="319" cy="237" r="4"></circle>
+                            </g>
+                        </svg></div>
+                </div>
             </div>
-          </div>
-        </div>
-
-        <div class="accordion-item mb-3 border rounded-4 overflow-hidden">
-          <h3 class="accordion-header" id="faq-heading-3">
-            <button class="accordion-button collapsed fw-semibold d-flex align-items-center gap-2" type="button"
-              data-bs-toggle="collapse" data-bs-target="#faq-collapse-3" aria-expanded="false"
-              aria-controls="faq-collapse-3">
-              <i class="bi bi-question-circle text-primary"></i>
-              How does Maktronix differ from traditional ERP systems?
-            </button>
-          </h3>
-          <div id="faq-collapse-3" class="accordion-collapse collapse" aria-labelledby="faq-heading-3"
-            data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Maktronix combines ERP functionality with workflow automation and microservices architecture, enabling
-              greater flexibility, scalability, and integration compared to traditional monolithic ERP systems.
+        </section>
+        <section class="section" id="solutions">
+            <div class="container">
+                <div class="eyebrow mb-2">Our products</div>
+                <h2>Three platforms. Greater operational control.</h2>
+                <p class="muted mb-5 col-lg-8">Bring purchasing, transaction screening and regulatory supervision under better control with software designed around the business decisions that matter.</p>
+                <div class="row g-4">
+                    <div class="col-lg-4" id="erp">
+                        <article class="product" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="layers"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24">
+                                        <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <div class="eyebrow mb-2">Enterprise operations</div>
+                                    <h3>Maktronix ERP</h3>
+                                </div>
+                            </div>
+                            <p class="muted">Connect purchasing, inventory and finance in one modular ERP platform. Give teams a clearer view of spending, stock and financial activity.</p>
+                            <ul>
+                                <li>Purchase requests and configurable approvals</li>
+                                <li>Supplier quotations and purchase orders</li>
+                                <li>Goods receiving and inventory visibility</li>
+                                <li>Financial posting and ledger reporting</li>
+                            </ul><a href="erp/">Explore ERP →</a>
+                        </article>
+                    </div>
+                    <div class="col-lg-4" id="sentinel">
+                        <article class="product" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="shield"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24">
+                                        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path>
+                                        <path d="m8 12 3 3 5-6"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <div class="eyebrow mb-2">Financial risk</div>
+                                    <h3>Maktronix Sentinel</h3>
+                                </div>
+                            </div>
+                            <p class="muted">Screen transaction events against configurable fraud rules. Integrate Sentinel through APIs and keep your application in control of the final decision.</p>
+                            <ul>
+                                <li>Configurable fraud rules and event definitions</li>
+                                <li>API-based transaction screening</li>
+                                <li>Rule simulation and controlled publishing</li>
+                                <li>Traceable screening outcomes</li>
+                            </ul><a href="sentinel/">Explore Sentinel →</a>
+                        </article>
+                    </div>
+                    <div class="col-lg-4" id="regtech">
+                        <article class="product" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="bank"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24">
+                                        <path d="m3 8 9-5 9 5H3ZM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <div class="eyebrow mb-2">RegTech &amp; SupTech</div>
+                                    <h3>Maktronix RegTech</h3>
+                                </div>
+                            </div>
+                            <p class="muted">Collect, validate and review regulatory returns through a structured process, helping financial regulators and supervised institutions manage reporting and supervision.</p>
+                            <ul>
+                                <li>Configurable regulatory returns and submissions</li>
+                                <li>Data validation and correction workflows</li>
+                                <li>Supervisory review and audit trails</li>
+                                <li>Institution and regulator access controls</li>
+                            </ul><a href="regtech/">Explore RegTech →</a>
+                        </article>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-
-        <div class="accordion-item border rounded-4 overflow-hidden">
-          <h3 class="accordion-header" id="faq-heading-4">
-            <button class="accordion-button collapsed fw-semibold d-flex align-items-center gap-2" type="button"
-              data-bs-toggle="collapse" data-bs-target="#faq-collapse-4" aria-expanded="false"
-              aria-controls="faq-collapse-4">
-              <i class="bi bi-question-circle text-primary"></i>
-              Can Maktronix integrate with existing systems?
-            </button>
-          </h3>
-          <div id="faq-collapse-4" class="accordion-collapse collapse" aria-labelledby="faq-heading-4"
-            data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Yes. Maktronix is designed with API-first architecture, allowing seamless integration with existing
-              enterprise systems, third-party platforms, and legacy applications.
+        </section>
+        <section class="section soft">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <div class="eyebrow mb-2">For small businesses</div>
+                        <h2>Digital solutions for your small business.</h2>
+                        <p class="muted mb-0">Build a professional website, help customers buy or book online, and simplify everyday work. We serve small businesses in Brantford and surrounding Ontario communities.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end"><a class="btn btn-primary" href="small-business/">Explore small
+                            business solutions →</a></div>
+                </div>
             </div>
-          </div>
+        </section>
+        <section class="section soft" id="consulting">
+            <div class="container">
+                <div class="row g-5 align-items-start">
+                    <div class="col-lg-5">
+                        <div class="eyebrow mb-2">Enterprise consulting</div>
+                        <h2>From business challenges to working systems.</h2>
+                        <p class="muted">Founder-led consulting backed by 15+ years of enterprise software engineering experience. We help teams design workflows, integrate systems and modernize critical applications in practical stages.</p><a class="btn btn-primary"
+                            href="services/">Explore consulting →</a>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-4">
+                            <div class="col-sm-6 capability" data-card-interactive="true">
+                                <div class="card-heading">
+                                    <div class="symbol" data-card-icon="workflow"><svg aria-hidden="true"
+                                            focusable="false" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <rect height="6" rx="1.5" width="7" x="3" y="3"></rect>
+                                            <rect height="6" rx="1.5" width="7" x="14" y="15"></rect>
+                                            <path d="M10 6h7a2 2 0 0 1 2 2v4m-3-3 3 3 3-3M14 18H7a2 2 0 0 1-2-2v-4">
+                                            </path>
+                                        </svg></div>
+                                    <div class="card-heading-copy">
+                                        <h3>IBM BAW &amp; BPM consulting</h3>
+                                    </div>
+                                </div>
+                                <p class="muted">Design and modernize IBM Business Automation Workflow solutions, with practical implementation and integration support.</p>
+                            </div>
+                            <div class="col-sm-6 capability" data-card-interactive="true">
+                                <div class="card-heading">
+                                    <div class="symbol" data-card-icon="network"><svg aria-hidden="true"
+                                            focusable="false" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <rect height="5" rx="1" width="6" x="9" y="3"></rect>
+                                            <rect height="5" rx="1" width="6" x="2" y="16"></rect>
+                                            <rect height="5" rx="1" width="6" x="16" y="16"></rect>
+                                            <path d="M12 8v4m-7 4v-4h14v4"></path>
+                                        </svg></div>
+                                    <div class="card-heading-copy">
+                                        <h3>Enterprise architecture</h3>
+                                    </div>
+                                </div>
+                                <p class="muted">Turn complex requirements into clear solution designs, integration boundaries and practical technology roadmaps.</p>
+                            </div>
+                            <div class="col-sm-6 capability" data-card-interactive="true">
+                                <div class="card-heading">
+                                    <div class="symbol" data-card-icon="network"><svg aria-hidden="true"
+                                            focusable="false" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <rect height="5" rx="1" width="6" x="9" y="3"></rect>
+                                            <rect height="5" rx="1" width="6" x="2" y="16"></rect>
+                                            <rect height="5" rx="1" width="6" x="16" y="16"></rect>
+                                            <path d="M12 8v4m-7 4v-4h14v4"></path>
+                                        </svg></div>
+                                    <div class="card-heading-copy">
+                                        <h3>Microservices &amp; APIs</h3>
+                                    </div>
+                                </div>
+                                <p class="muted">Build reliable Spring Boot services and APIs that connect applications and support evolving business needs.</p>
+                            </div>
+                            <div class="col-sm-6 capability" data-card-interactive="true">
+                                <div class="card-heading">
+                                    <div class="symbol" data-card-icon="refresh"><svg aria-hidden="true"
+                                            focusable="false" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5">
+                                            </path>
+                                        </svg></div>
+                                    <div class="card-heading-copy">
+                                        <h3>Legacy modernization</h3>
+                                    </div>
+                                </div>
+                                <p class="muted">Modernize critical applications in manageable stages while accounting for existing systems and operational risks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="industries">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="eyebrow mb-2">Industries</div>
+                        <h2>Built for industries where accountability matters.</h2>
+                        <p class="muted">We help organizations manage complex workflows, connect critical systems and maintain clear oversight of business decisions in demanding operating environments.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="industry" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="bank"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m3 8 9-5 9 5H3ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <h3>Banking &amp; financial services</h3>
+                                </div>
+                            </div>
+                            <p class="muted mb-0">Support transaction screening, governed workflows and integration across critical banking systems.
+                            </p>
+                        </div>
+                        <div class="industry" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="bank"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m3 8 9-5 9 5H3ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <h3>Financial regulators &amp; supervisory authorities</h3>
+                                </div>
+                            </div>
+                            <p class="muted mb-0">Collect and validate regulatory information, prioritize supervisory review and track follow-up work.</p>
+                        </div>
+                        <div class="industry" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="bank"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m3 8 9-5 9 5H3ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <h3>Government &amp; public sector</h3>
+                                </div>
+                            </div>
+                            <p class="muted mb-0">Modernize public-sector processes and make procurement, approvals and handoffs easier to track.
+                            </p>
+                        </div>
+                        <div class="industry" data-card-interactive="true">
+                            <div class="card-heading">
+                                <div class="symbol" data-card-icon="factory"><svg aria-hidden="true" focusable="false"
+                                        viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 21V10l5 3V7l6 5V3h4l2 18H3Z"></path>
+                                        <path d="M6 17h2m3 0h2m3 0h2"></path>
+                                    </svg></div>
+                                <div class="card-heading-copy">
+                                    <h3>Manufacturing &amp; enterprise operations</h3>
+                                </div>
+                            </div>
+                            <p class="muted mb-0">Connect purchasing, stock movements and finance to support operational visibility.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section dark" id="approach">
+            <div class="container">
+                <div class="eyebrow mb-2">Our engineering approach</div>
+                <h2>Designed around how your business works.</h2>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-4 capability">
+                        <h3>Configurable by design</h3>
+                        <p>Configure business rules and workflows around your requirements rather than forcing your team into rigid processes.</p>
+                    </div>
+                    <div class="col-md-4 capability">
+                        <h3>Integration first</h3>
+                        <p>Connect existing applications through clear interfaces and APIs, retaining useful systems where practical.</p>
+                    </div>
+                    <div class="col-md-4 capability">
+                        <h3>Governance and traceability</h3>
+                        <p>Build with controlled access, clear responsibilities and traceable decisions in mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section soft" id="contact">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <div class="eyebrow mb-2">Start a conversation</div>
+                        <h2>Let’s discuss your next business challenge.</h2>
+                        <p class="muted mb-0">Whether you are evaluating our software, modernizing enterprise systems or improving your small business website, tell us what you need. We’ll discuss the right next step.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end"><a class="btn btn-primary" data-conversion="contact_cta"
+                            href="contact/">Contact Maktronix
+                            →</a>
+                        <div class="small muted mt-2">info@maktronix.ca</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section soft">
+            <div class="container">
+                <div class="eyebrow mb-2">Explore more</div>
+                <h2>Specialized solutions</h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><a class="product text-decoration-none" href="industries/">
+                            <h3>Enterprise software by industry →</h3>
+                            <p class="muted">Find relevant solutions for banking, financial regulators, manufacturing and public-sector organizations.</p>
+                        </a></div>
+                </div>
+            </div>
+        </section>
+        <section class="section soft">
+            <div class="container">
+                <div class="product">
+                    <div class="eyebrow mb-2">Free financial intelligence tool</div>
+                    <h2>What are your subscriptions really costing you?</h2>
+                    <p>Use Maktronix SpendIQ to identify recurring expenses in your bank statements. No bank login is required.</p><a class="btn btn-primary" href="resources/subscription-finder/">Explore SpendIQ
+                        →</a>
+                </div>
+            </div>
+        </section>
+        <section class="section soft" data-managed-insights="true">
+            <div class="container">
+                <h2 class="mb-4">Related insights</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Regulatory Technology</div>
+                            <p class="small muted">2026-11-24 · 3 min read</p>
+                            <h3>What is SupTech? A guide for financial regulators</h3>
+                            <p class="muted">Explore how supervisory technology connects regulatory reporting, validated data, prudential indicators, risk assessments and supervisory follow-up.</p><a
+                                aria-label="Read article: What is SupTech? A guide for financial regulators"
+                                href="insights/regulatory-technology/what-is-suptech/">Read article →</a>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Fraud Management</div>
+                            <p class="small muted">2026-11-24 · 4 min read</p>
+                            <h3>How rule-based fraud detection works</h3>
+                            <p class="muted">Understand how a configurable fraud rules engine evaluates transaction facts, historical activity and risk scores with explainable, governed decisions.</p><a
+                                aria-label="Read article: How rule-based fraud detection works"
+                                href="insights/fraud-management/rule-based-fraud-detection/">Read article →</a>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="product">
+                            <div class="eyebrow mb-3">Enterprise Automation</div>
+                            <p class="small muted">2026-11-24 · 4 min read</p>
+                            <h3>How to automate purchase requisition approvals</h3>
+                            <p class="muted">Learn how to design a configurable purchase requisition approval workflow, connect purchasing to finance and measure improvements in spending control.</p><a
+                                aria-label="Read article: How to automate purchase requisition approvals"
+                                href="insights/enterprise-automation/purchase-requisition-approval/">Read article →</a>
+                        </article>
+                    </div>
+                </div><a class="btn btn-outline-primary mt-4" href="insights/">All insights →</a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="navbar-brand text-white mb-3">
+                        MAKTRONIX
+                    </div>
+                    <p>
+                        Enterprise software & financial technology.
+                        <br/>
+                        Engineering intelligent enterprises.
+                    </p>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Products
+                    </h2>
+                    <a class="d-block" href="erp/">
+                        ERP
+                    </a>
+                    <a class="d-block" href="sentinel/">
+                        Sentinel
+                    </a>
+                    <a class="d-block" href="regtech/">
+                        RegTech
+                    </a>
+                </div>
+                <div class="col-6 col-md">
+                    <h2>
+                        Company
+                    </h2>
+                    <a class="d-block" href="services/">
+                        Consulting
+                    </a>
+                    <a class="d-block" href="#industries">
+                        Industries
+                    </a>
+                    <a class="d-block" data-conversion="contact_cta" href="contact/">
+                        Contact
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary"/>
+            <div class="footer-bottom d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between gap-3">
+                <small>
+                    ©
+                    <span class="copyright-year" data-copyright-year="">
+                        2026
+                    </span>
+                    Maktronix. All rights reserved.
+                </small>
+                <nav aria-label="Footer links" class="footer-links d-flex flex-wrap align-items-center gap-3 small">
+                    <a href="privacy/">
+                        Privacy
+                    </a>
+                    <a href="small-business/">
+                        Small business
+                    </a>
+                    <a href="portfolio/">
+                        Portfolio
+                    </a>
+                    <a href="connect/">
+                        Digital business card
+                    </a>
+                </nav>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-4">
-    <div class="container">
-      <div class="row g-3 align-items-center">
-        <div class="col-12 text-center">
-          <small class="text-secondary">© <span id="current-year"></span> Maktronix. All rights reserved.</small>
-        </div>
-      </div>
-    </div>
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/site.js"></script>
+        <script defer="" src="assets/site.js">
+        </script>
+    </footer>
+    <script defer="" src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script defer="" src="assets/analytics.js"></script>
+    <script defer="" src="assets/local-preview.js"></script>
 </body>
 
 </html>
