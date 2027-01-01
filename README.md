@@ -26,7 +26,7 @@ Then open http://localhost:8000. The local/staging contact submit button is disa
 python3 scripts/sync-components.py
 ```
 This updates only the header and footer of affected pages, including generated Insights pages. Active navigation and relative routes are resolved automatically. No dist directory or runtime component fetch is used. The footer-context.json preserves the existing compact product/consulting footer and tailored email inquiry subjects. Use root-relative-without-leading-slash paths in templates (for example assets/site.css or erp/). The header include marker must remain in header.html. The copyright year updates without republishing; the initial 2026 value is only a no-JavaScript fallback. A current-date UI, if needed, can use a time element with data-current-date. Do not mark factual article publication dates, revision dates or historical dates with that attribute.
-2. To publish or edit an Insights article: copy an existing articles/*.md file, set unique slug, category, date, title, description, author and draft: false; use H2/H3 headings.
+2. To publish or edit an Insights article: copy an existing articles/*.md file, set unique slug, category, date, title, description, author and draft: false; use H2/H3 headings. For a substantial revision, keep the original publication date and optionally set updated to the actual revision date (YYYY-MM-DD). The publisher displays the revision date, sets Article dateModified and updates the article sitemap lastmod; RSS retains the original publication date.
 3. Regenerate the article pages, related-insight blocks, sitemap and RSS only when needed (including when adding/removing routes):
 ```sh
 python3 -m pip install -r requirements.txt
