@@ -6,13 +6,15 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Contact Us | Maktronix</title>
-    <meta content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
+    <meta
+        content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
         name="description" />
     <meta content="index, follow" name="robots" />
     <link href="https://www.maktronix.ca/contact/" rel="canonical" />
     <meta content="website" property="og:type" />
     <meta content="Contact Us | Maktronix" property="og:title" />
-    <meta content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
+    <meta
+        content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
         property="og:description" />
     <meta content="https://www.maktronix.ca/contact/" property="og:url" />
     <meta content="summary" name="twitter:card" />
@@ -22,7 +24,8 @@
     <link href="../assets/favicon.png" rel="icon" type="image/png" />
     <meta content="strict-origin-when-cross-origin" name="referrer" />
     <meta content="Contact Us | Maktronix" name="twitter:title" />
-    <meta content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
+    <meta
+        content="Contact Maktronix to discuss enterprise software, ERP, fraud prevention, RegTech, technology consulting, web design and small business automation."
         name="twitter:description" />
 </head>
 
@@ -115,20 +118,23 @@
                 <div class="col-lg-8">
                     <h2>Get in touch</h2>
                     <p class="muted mb-4">Tell us a little about your business and what you would like to achieve.</p>
-                    <form action="https://formsubmit.co/info@maktronix.ca" id="contact-form" method="POST"><input
-                            name="_subject" type="hidden" value="New Maktronix Contact Form Submission" /><input
-                            name="_captcha" type="hidden" value="true" /><input name="_next" type="hidden"
-                            value="https://www.maktronix.ca/thank-you/" />
+                    <form action="https://api.web3forms.com/submit" id="contact-form" method="POST">
+                        <input name="access_key" type="hidden" value="d3341d5d-66a6-4864-b734-4a7a457e201a" />
+                        <input name="subject" type="hidden" value="New Maktronix Contact Form Submission" />
+                        <input name="from_name" type="hidden" value="Maktronix Website" />
+                        <input name="redirect" type="hidden" value="https://www.maktronix.ca/thank-you/" />
+                        <input id="botcheck" name="botcheck" type="checkbox" aria-label="Spam protection" hidden
+                            style="display: none;" />
                         <div class="row g-3">
                             <div class="col-md-6"><label class="form-label" for="name">Full name
                                     (required)</label><input autocomplete="name" class="form-control" id="name"
                                     maxlength="150" name="name" required="" /></div>
-                            <div class="col-md-6"><label class="form-label" for="email">Email address (required)</label><input
-                                    autocomplete="email" class="form-control" id="email" maxlength="254" name="email"
-                                    required="" type="email" /></div>
-                            <div class="col-md-6"><label class="form-label" for="company">Company name (optional)</label><input
-                                    autocomplete="organization" class="form-control" id="company" maxlength="150"
-                                    name="company" /></div>
+                            <div class="col-md-6"><label class="form-label" for="email">Email address
+                                    (required)</label><input autocomplete="email" class="form-control" id="email"
+                                    maxlength="254" name="email" required="" type="email" /></div>
+                            <div class="col-md-6"><label class="form-label" for="company">Company name
+                                    (optional)</label><input autocomplete="organization" class="form-control"
+                                    id="company" maxlength="150" name="company" /></div>
                             <div class="col-md-6"><label class="form-label" for="inquiry">How can we help?
                                     (required)</label><select class="form-select" id="inquiry" name="inquiry_type"
                                     required="">
@@ -145,10 +151,13 @@
                                 </select></div>
                             <div class="col-12"><label class="form-label" for="message">Tell us about your requirements
                                     (required)</label><textarea class="form-control" id="message" maxlength="4000"
-                                    name="message" placeholder="Briefly describe your project, business needs or the challenges you would like to solve."
+                                    name="message"
+                                    placeholder="Briefly describe your project, business needs or the challenges you would like to solve."
                                     required="" rows="5"></textarea></div>
-                            <p>Please do not include sensitive or confidential information. Your inquiry is delivered to
-                                Maktronix by email through FormSubmit. See our <a href="../privacy/">privacy notice</a> for details.
+                            <p>Please do not include sensitive or confidential information. Information submitted
+                                through this form
+                                is used to respond to your inquiry. See our <a href="../privacy/">privacy notice</a> for
+                                details.
                             </p>
                             <div><button class="btn btn-primary" type="submit">Send inquiry</button></div>
                         </div>
