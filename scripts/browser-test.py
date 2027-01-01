@@ -62,7 +62,7 @@ with sync_playwright() as pw:
   assert download.value.suggested_filename=='taka-chidoda.vcf'
   print(f'{width}px: {len(routes)} pages rendered; navigation, preview consent, form guard and vCard passed',flush=True)
   ctx.close()
- # Serve the exact archive on an intercepted production origin, never contact live GA4 or FormSubmit.
+ # Serve the exact archive on an intercepted production origin, never contact live GA4 or Web3Forms.
  ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
  requests=[]; submitted=[]
  def serve(route):
@@ -72,9 +72,13 @@ with sync_playwright() as pw:
    if p.is_dir():p=p/'index.html'
    if p.exists() and p.is_file():route.fulfill(path=str(p))
    else:route.fulfill(status=404,body='not found')
-  elif u.hostname=='formsubmit.co' and route.request.method=='POST':
+  elif u.hostname=='api.web3forms.com' and u.path=='/submit' and route.request.method=='POST':
    submitted.append(parse_qs(route.request.post_data or ''))
-   route.fulfill(status=200,content_type='text/html',body='<html><head><meta http-equiv="refresh" content="0;url=https://www.maktronix.ca/thank-you/"></head><body>Mock submission accepted</body></html>')
+   target=submitted[-1].get('redirect',[])
+   if target==['https://www.maktronix.ca/thank-you/']:
+    route.fulfill(status=303,headers={'Location':target[0]},body='')
+   else:
+    route.fulfill(status=400,body='Mock rejected invalid redirect')
   elif u.hostname=='www.googletagmanager.com':
    requests.append(route.request.url);route.fulfill(content_type='application/javascript',body='// intercepted analytics loader; no external request')
   else:
@@ -102,6 +106,8 @@ with sync_playwright() as pw:
  # Submit the actual form against an intercepted endpoint; nothing leaves the browser.
  page.goto('https://www.maktronix.ca/contact/')
  assert page.get_by_role('button',name='Send inquiry').is_enabled()
+ access_key=page.locator('#contact-form input[name="access_key"]').get_attribute('value')
+ assert access_key
  page.get_by_role('button',name='Analytics settings').click();page.get_by_role('button',name='Allow analytics').click()
  page.locator('#name').fill('Release QA')
  page.locator('#email').fill('qa@example.com')
@@ -112,7 +118,15 @@ with sync_playwright() as pw:
  page.wait_for_url('https://www.maktronix.ca/thank-you/',wait_until='load')
  assert page.url=='https://www.maktronix.ca/thank-you/'
  assert len(submitted)==1 and submitted[0]['email']==['qa@example.com']
- assert submitted[0]['_next']==['https://www.maktronix.ca/thank-you/']
+ assert submitted[0]['redirect']==['https://www.maktronix.ca/thank-you/']
+ assert submitted[0]['access_key']==[access_key]
+ assert submitted[0]['subject']==['New Maktronix Contact Form Submission']
+ assert submitted[0]['from_name']==['Maktronix Website']
+ assert submitted[0]['inquiry_type']==['General inquiry']
+ assert submitted[0]['name']==['Release QA']
+ assert submitted[0]['message']==['Isolated browser test; never sent']
+ assert 'botcheck' not in submitted[0]
+ assert not {'_subject','_captcha','_next'}.intersection(submitted[0])
  assert page.evaluate("Array.from(dataLayer,x=>Array.from(x)).some(x=>x[1]==='generate_lead')")
  page.reload()
  assert not page.evaluate("Array.from(dataLayer,x=>Array.from(x)).some(x=>x[1]==='generate_lead')")

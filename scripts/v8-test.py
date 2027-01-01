@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import sys,json,xml.etree.ElementTree as ET
+from uuid import UUID
 from bs4 import BeautifulSoup
 from site_common import ROOT, pages
 from site_validation import text, Stylesheet
@@ -48,7 +49,21 @@ assert len(portfolio.select('[data-demo-concept]'))==4 and all('Demonstration co
 assert 'not commissioned client work' in text(portfolio.main)
 opts=[text(x) for x in soup('contact').select('#inquiry option')]
 assert all(x in opts for x in ['ERP','Sentinel','RegTech','Consulting','Small business website or redesign'])
-assert bool(soup('contact').select_one('form[action="https://formsubmit.co/info@maktronix.ca"]'))==prod
+contact_form=soup('contact').select_one('form#contact-form[action="https://api.web3forms.com/submit"]')
+assert bool(contact_form)==prod
+if prod:
+ assert contact_form.get('method','').upper()=='POST'
+ assert str(UUID(contact_form.select_one('input[name="access_key"][type="hidden"]')['value']))
+ assert contact_form.select_one('input[name="subject"][type="hidden"]')['value']=='New Maktronix Contact Form Submission'
+ assert contact_form.select_one('input[name="from_name"][type="hidden"]')['value']=='Maktronix Website'
+ assert contact_form.select_one('input[name="redirect"][type="hidden"]')['value']==base+'thank-you/'
+ assert contact_form.select_one('input[name="botcheck"][type="checkbox"][hidden]')
+ assert not contact_form.select('input[name="_subject"], input[name="_captcha"], input[name="_next"]')
+ contact_copy=text(soup('contact').main)
+ privacy_copy=text(soup('privacy').main)
+ assert 'used to respond to your inquiry' in contact_copy
+ assert 'respond to your inquiry' in privacy_copy
+ assert all(provider not in copy.lower() for copy in (contact_copy,privacy_copy) for provider in ('web3forms','formsubmit'))
 for f in pages(root):
  s=BeautifulSoup(f.read_text(),'html.parser')
  for name in ['Small business','Portfolio','Digital business card']:
