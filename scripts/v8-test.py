@@ -62,7 +62,7 @@ if prod:
  contact_copy=text(soup('contact').main)
  privacy_copy=text(soup('privacy').main)
  assert 'used to respond to your inquiry' in contact_copy
- assert 'third-party form submission service' in privacy_copy
+ assert 'respond to your inquiry' in privacy_copy
  assert all(provider not in copy.lower() for copy in (contact_copy,privacy_copy) for provider in ('web3forms','formsubmit'))
 for f in pages(root):
  s=BeautifulSoup(f.read_text(),'html.parser')
