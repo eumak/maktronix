@@ -6,6 +6,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse, parse_qs
 import json
+import os
 from site_common import ROOT, pages, route as page_route
 r=ROOT
 class Quiet(SimpleHTTPRequestHandler):
@@ -16,7 +17,7 @@ base=f'http://127.0.0.1:{server.server_port}'
 routes=['/'+page_route(f) for f in pages(r)]
 results={}; bad=[]
 with sync_playwright() as pw:
- browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ browser=pw.chromium.launch(executable_path=os.environ.get('MAKTRONIX_CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  for width,height in [(1440,900),(390,844)]:
   ctx=browser.new_context(viewport={'width':width,'height':height},accept_downloads=True,service_workers='block')
   page=ctx.new_page()
@@ -76,7 +77,11 @@ with sync_playwright() as pw:
    submitted.append(parse_qs(route.request.post_data or ''))
    target=submitted[-1].get('redirect',[])
    if target==['https://www.maktronix.ca/thank-you/']:
-    route.fulfill(status=303,headers={'Location':target[0]},body='')
+    # A fulfilled HTTP redirect may bypass Playwright routing on the redirected
+    # request (and attempt a live network request). Use an isolated document
+    # navigation instead, after validating the submitted redirect value.
+    route.fulfill(status=200,content_type='text/html',
+                  body='<meta http-equiv="refresh" content="0;url=https://www.maktronix.ca/thank-you/">')
    else:
     route.fulfill(status=400,body='Mock rejected invalid redirect')
   elif u.hostname=='www.googletagmanager.com':

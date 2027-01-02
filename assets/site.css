@@ -501,9 +501,9 @@ h6 {
 
 .navbar-brand .brand-logo {
   display: block;
-  width: 174px;
+  width: 320px;
   height: auto;
-  max-height: 72px;
+  /*max-height: 72px;*/
   object-fit: contain;
 }
 
