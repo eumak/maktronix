@@ -1,6 +1,8 @@
 """Validate the already complete static root. Never builds or rewrites pages."""
 import subprocess,sys
 from pathlib import Path
+if not __debug__:
+    raise SystemExit("Release verification requires assertions; remove -O/PYTHONOPTIMIZE.")
 root=Path(__file__).resolve().parents[1]
 def run(*args):subprocess.run(args,cwd=root,check=True)
 run(sys.executable,'scripts/sync-components.py','--check')

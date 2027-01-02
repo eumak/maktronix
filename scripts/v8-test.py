@@ -5,7 +5,7 @@ import sys,json,xml.etree.ElementTree as ET
 from uuid import UUID
 from bs4 import BeautifulSoup
 from site_common import ROOT, pages
-from site_validation import text, Stylesheet
+from site_validation import text, Stylesheet, has_legacy_css_namespace
 root=ROOT; prod=True
 base='https://www.maktronix.ca/'
 services=['website-design','ecommerce','online-booking','automation','custom-software','website-maintenance','website-redesign']
@@ -43,7 +43,7 @@ assert vc and (root/'connect'/vc['href']).is_file()
 raw=(root/'connect'/vc['href']).read_bytes()
 assert raw.endswith(b'END:VCARD\r\n') and b'\n' not in raw.replace(b'\r\n',b'')
 for field in ['VERSION:3.0','FN:Taka Chidoda','ORG:Maktronix','TITLE:Founder & Technology Consultant','TEL;TYPE=WORK,VOICE:+16477745740','EMAIL;TYPE=WORK,INTERNET:info@maktronix.ca','ADR;TYPE=WORK:;;;Brantford;Ontario;;Canada','URL:https://www.maktronix.ca/']:
- assert field.encode() in raw,field
+ assert field.encode() in raw.split(b'\r\n'),field
 portfolio=soup('portfolio')
 assert len(portfolio.select('[data-demo-concept]'))==4 and all('Demonstration concept' in text(x) for x in portfolio.select('[data-demo-concept]'))
 assert 'not commissioned client work' in text(portfolio.main)
@@ -72,7 +72,7 @@ css=(root/'assets/site.css').read_text()
 theme=Stylesheet(css).properties(':root')
 for key,value in {'--mk-navy':'#071b33','--mk-blue':'#0065dc','--mk-cyan':'#00d4f5','--mk-orange':'#f58220'}.items():
  assert theme.get(key)==value,(key,theme.get(key))
-assert '--sb-' not in css and '.sb-' not in css
+assert not has_legacy_css_namespace(css)
 for f in pages(root):
  s=BeautifulSoup(f.read_text(),'html.parser')
  assert not s.select('.breadcrumb, .sb-breadcrumb'), f

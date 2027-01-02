@@ -1,6 +1,6 @@
 """Check the homepage banner's shared layout and compact diagram."""
 from site_common import ROOT, pages, read
-from site_validation import Stylesheet
+from site_validation import Stylesheet, svg_viewbox
 
 home = read(ROOT / 'index.html')
 hero = home.select_one('main > .hero.hero-home')
@@ -14,7 +14,7 @@ assert hero.select_one('.eyebrow.mb-3') and hero.select_one('h1') and hero.selec
 assert hero.select_one('a[href="#solutions"]') and hero.select_one('a[href="contact/"][data-conversion="contact_cta"]')
 art = hero.select_one('svg.hero-art')
 assert art and art.get('role') == 'img' and art.get('aria-labelledby') == 'art-title' and art.select_one('title#art-title')
-assert art.get('viewbox', art.get('viewBox')) == '0 18 460 326'
+assert svg_viewbox(art.get('viewbox', art.get('viewBox'))) == (0, 18, 460, 326)
 assert len(art.select('text')) == 8 and len(art.select('rect')) == 5
 css = Stylesheet((ROOT / 'assets/site.css').read_text())
 rule = css.properties('.hero-home .hero-art')
